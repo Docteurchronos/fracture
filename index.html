@@ -199,6 +199,14 @@ body{background:radial-gradient(1100px 520px at 50% -12%,#3a2a7a55,transparent 6
 .dp .pip{width:20px;height:20px;font-size:11px;line-height:20px;margin-left:2px;display:inline-grid;place-items:center;vertical-align:middle}
 .dq{font-weight:700;color:var(--gold,#f2c14e)}
 @media (max-width:640px){.decks .dtop{grid-template-columns:1fr}.decks .darch{max-width:200px}}
+.tuto{max-width:720px;margin:10px auto 30px}.tuto h2{font:800 30px/1.15 Oxanium,sans-serif;margin:4px 0 12px}
+.tbody p{line-height:1.55;margin:10px 0}.tprog{display:flex;gap:6px;margin:8px 0}.tdot{flex:1;height:6px;border-radius:9px;border:0;background:var(--edge);padding:0;min-height:6px}.tdot.done{background:#6f6ee0}.tdot.on{background:var(--gold,#f2c14e)}
+.tnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.tw{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}.tk{border:1px solid var(--edge);background:var(--panel);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;line-height:1.45}.tk b{font:700 16px Oxanium,sans-serif}
+.tsteps{line-height:1.55;padding-left:22px}.tsteps li{margin:8px 0}
+.tl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:14px 0}.tc{border:1px solid var(--edge);border-top:3px solid var(--c);border-radius:10px;padding:6px 4px;min-height:96px;display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--panel);text-align:center}
+.tc.v{background:radial-gradient(circle at 50% 60%,rgba(164,99,255,.35),transparent 70%),var(--panel)}.tc b{font:700 13px Oxanium,sans-serif}.tc small{font-size:10.5px;color:var(--mut)}
+.tu{font-size:11px;border-radius:6px;padding:2px 5px;width:100%;box-sizing:border-box}.tu.me{background:#3d7dff33;border:1px solid #3d7dff}.tu.op{background:#e5483b33;border:1px solid #e5483b}
 </style>
 <div class="wrap" id="app"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
@@ -313,7 +321,7 @@ function toast(m){UI.toast=m;render();setTimeout(()=>{if(UI.toast===m){UI.toast=
 /* ---------- prompts (UI ou IA) ---------- */
 function choose(i,title,options,o={}){
   if(isRemote(i))return remotePrompt({kind:'c',title,sub:o.sub||'',big:!!o.big,options:options.map(x=>({label:x.label,value:x.value,disabled:!!x.disabled,card:x.card||null}))});
-  if(i!=null&&isAI(i)){let best=null,bs=-1e9;for(const op of options){if(op.disabled)continue;const s=op.ai??0;if(s>bs){bs=s;best=op}}return Promise.resolve(best?best.value:null)}
+  if(i!=null&&isAI(i)){let best=null,bs=-1e9;const ez=LV(i)==='facile';for(const op of options){if(op.disabled)continue;const s=(op.ai??0)+(ez?Math.random()*2:0);if(s>bs){bs=s;best=op}}return Promise.resolve(best?best.value:null)}
   return new Promise(res=>{UI.modal={title,sub:o.sub||'',options,big:o.big,who:i,resolve:v=>{UI.modal=null;res(v);render()}};render()});
 }
 function chooseMulti(i,title,cards,sub,max=99){
@@ -561,9 +569,10 @@ async function startGame(cfg){
   uidc=1;
   setV(cfg.v||2);
   S={traps:[],orients:[],v:cfg.v||2,bonus:[0,0],turn:1,phase:'setup',first:Math.random()<.5?0:1,active:0,passed:[false,false],units:[],log:[],collapse:false,winner:null,allyDisc:false,mode:cfg.mode,
-     opts:{unopposed:(cfg.v||2)===2?'full':(cfg.unopposed||'full'),showHands:false,tourney:cfg.tourney==='1'},
+     lvl:null,opts:{unopposed:(cfg.v||2)===2?'full':(cfg.unopposed||'full'),showHands:false,tourney:cfg.tourney==='1'},
      players:[newPlayer(cfg.mode==='ai'?'Joueur':'Joueur 1',cfg.deck,!!cfg.bothAI,cfg.v||2),newPlayer(cfg.mode==='ai'?'IA':'Joueur 2',cfg.deck==='Primus'?'Kaël':'Primus',cfg.mode==='ai',cfg.v||2)]};
   P(0).arch=DECKS[P(0).deckKey].arch;P(1).arch=DECKS[P(1).deckKey].arch;
+  {const L=cfg.lvl;P(0).lvl=Array.isArray(L)?L[0]:'normal';P(1).lvl=Array.isArray(L)?L[1]:(L||'normal');}
   if(S.v===2&&XP().greffeur)for(const i of [0,1])if(P(i).arch.name==='Kaël')P(i).arch={...P(i).arch,trig:'SYNCHRO',text:KAEL_GREFFEUR};
   UI.hist=[];
   log(`Nouvelle partie (règles V${S.v}) : ${P(0).name} (${P(0).arch.name}) contre ${P(1).name} (${P(1).arch.name}). ${P(S.first).name} commence.`,'sys');
@@ -580,6 +589,16 @@ async function beginTurn(){
   await orientation();await recycle();
   S.phase='deploy';S.active=S.first;log(`Déploiement : ${P(S.first).name} agit en premier.`,'sys');
 }
+function aiOrientH(i){
+  const p=P(i),o=opp(i),C=RR().chrono,base=aiOrient(i);const tr=p.arts.some(a=>a.name==="Le Trône de l'Architecte");
+  const canP=p.cur.p>-C,canF=p.cur.f<C,rem=(C+p.cur.p)+(C-p.cur.f);
+  if(S.v===2&&rem===1)return (tr?'S':'')+(canP?'P':'F');
+  const sum=j=>S.units.filter(u=>u.owner===j&&Math.abs(u.pos)<=1).reduce((s,u)=>s+pw(masked(u,i)),0);
+  const thr=Math.max(0,sum(o)-sum(i));
+  if(p.ps<=thr+2)return tr&&(canP||canF)?'S'+(canP?'P':'F'):'S';
+  if(base==='S'&&(canP||canF))return canP&&(!canF||-p.cur.p<=p.cur.f)?'P':'F';
+  return base;
+}
 function aiOrient(i){
   const p=P(i);if(p.ps<=7)return 'S';
   let nP=0,nF=0;for(const n of p.hand){const c=CARDS[n];nP+=c.cost.p;nF+=c.cost.f}
@@ -595,7 +614,7 @@ async function orientation(){
     const p=P(i);const t=p.arts.some(a=>a.name==="Le Trône de l'Architecte");
     const ops=[{label:`Passé (curseur ${p.cur.p})${RR().access?' · jouer depuis la défausse':''}`,value:'P'},{label:`Futur (curseur +${p.cur.f})${RR().access?' · jouer le dessus du deck':''}`,value:'F'},{label:`Stabilisation (+${RR().stab} PS, immunisé)`,value:'S'}];
     if(t)ops.push({label:'Stabilisation + Passé (Trône)',value:'SP'},{label:'Stabilisation + Futur (Trône)',value:'SF'});
-    ch[i]=p.ai?aiOrient(i):await choose(i,`Tour ${S.turn} · ${p.name} : choisissez votre Jeton d'Orientation`,ops,{sub:S.mode==='hot'?`Choix secret : l'autre joueur détourne les yeux.`:'Les jetons sont révélés en même temps.'});
+    ch[i]=p.ai?(LV(i)==='facile'?(Math.random()<.5?aiOrient(i):p.ps<=5?'S':['P','F','S'][Math.floor(Math.random()*3)]):LV(i)==='difficile'?aiOrientH(i):aiOrient(i)):await choose(i,`Tour ${S.turn} · ${p.name} : choisissez votre Jeton d'Orientation`,ops,{sub:S.mode==='hot'?`Choix secret : l'autre joueur détourne les yeux.`:'Les jetons sont révélés en même temps.'});
   }
   for(const i of [S.first,opp(S.first)]){
     const p=P(i),o=ch[i];p.orient=o.endsWith('P')?'P':o.endsWith('F')?'F':'S';p.immune=false;p.stab=false;
@@ -623,7 +642,7 @@ async function recycle(){
   S.phase='recycle';render();
   for(const i of [S.first,opp(S.first)]){
     const p=P(i);if(!p.hand.length)continue;
-    const ks=p.ai?aiRecycle(i):await chooseMulti(i,`Recyclage · ${p.name} : défaussez des cartes pour des ressources génériques`,p.hand.map(n=>CARDS[n]),'Chaque carte défaussée = 1 ressource Générique, à dépenser pendant ce tour. Ces défausses ne déclenchent aucun pouvoir de carte.'+(RR().recycle<99?` Maximum ${RR().recycle} carte par tour.`:''),RR().recycle);
+    const ks=p.ai?(LV(i)==='facile'?[]:aiRecycle(i)):await chooseMulti(i,`Recyclage · ${p.name} : défaussez des cartes pour des ressources génériques`,p.hand.map(n=>CARDS[n]),'Chaque carte défaussée = 1 ressource Générique, à dépenser pendant ce tour. Ces défausses ne déclenchent aucun pouvoir de carte.'+(RR().recycle<99?` Maximum ${RR().recycle} carte par tour.`:''),RR().recycle);
     ks.sort((a,b)=>b-a).forEach(k=>{const n=p.hand.splice(k,1)[0];p.discard.push(n);p.temp.G++});
     if(ks.length){log(`${p.name} recycle ${ks.length} carte${ks.length>1?'s':''} : +${ks.length} Générique ce tour.`,'sys');if(S.units.some(u=>u.card.name==='Charognard')&&p.discard.slice(-ks.length).some(n=>CARDS[n].type==='ALLIE'))log('Le Recyclage ne déclenche aucun pouvoir : le Charognard ne gagne rien.')}else log(`${p.name} ne recycle rien.`);
   }
@@ -674,9 +693,12 @@ function aiScore(i,n){
   const E=EV[n];if(E.custom||E.none)return E.ai(i);
   const c2=S.units.filter(u=>tgt(E,i,u));if(!c2.length)return null;const b=Math.max(...c2.map(u=>E.ai(i,masked(u,i))));return b>0?b+.5:null;
 }
+const LV=i=>(S&&S.players[i]&&S.players[i].lvl)||'normal';
+function vNet(m,o){return m>o?(o?m-o:m):m<o?-(m?o-m:o):0}
+function vSwing(i,p){const t=j=>{const l=S.units.filter(u=>u.owner===j&&u.pos===0);return l.length?l.reduce((s,u)=>s+pw(masked(u,i)),0)+((S.bonus||[0,0])[j]):0};const m=t(i),o=t(opp(i));return (vNet(m+p+(m?0:(S.bonus||[0,0])[i]),o)-vNet(m,o))*.6}
 async function aiAction(i){
   await sleep(500);const p=P(i);const ops=[];
-  p.hand.forEach((n,k)=>{if(canPlayInfo(i,n))return;const c=CARDS[n];const d=dissOf(i,c);if(d>=p.ps)return;let s=aiScore(i,n);if(s==null)return;s-=d*1.5;ops.push({s,go:()=>playCard(i,k),q:1})});
+  p.hand.forEach((n,k)=>{if(canPlayInfo(i,n))return;const c=CARDS[n];const d=dissOf(i,c);if(d>=p.ps)return;let s=aiScore(i,n);if(s==null)return;s-=d*1.5;ops.push({s,go:()=>playCard(i,k),q:1,n})});
   if(p.acc&&!p.accUsed&&S.v&&RR().access){
     if(p.acc==='discard')p.discard.forEach((n,k)=>{if(canPlayInfo(i,n))return;const d=dissOf(i,CARDS[n]);if(d>=p.ps)return;const s=aiScore(i,n);if(s!=null)ops.push({s:s-.3-d*1.5,go:()=>playCard(i,k,'discard')})});
     else{const k=p.deck.length-1,n=p.deck[k];if(n!=null&&!canPlayInfo(i,n)&&dissOf(i,CARDS[n])<p.ps){const s=aiScore(i,n);if(s!=null)ops.push({s:s+.2-dissOf(i,CARDS[n])*1.5,go:()=>playCard(i,k,'deck')})}}}
@@ -684,6 +706,8 @@ async function aiAction(i){
     else{const en=S.units.filter(u=>u.owner!==i&&Math.abs(u.pos)===1&&pw(u)>=3);if(en.length)ops.push({s:1.2,go:()=>archSynchro(i)})}}
   p.arts.forEach((a,k)=>{if(a.tap||!ARTS[a.name])return;if(a.name==='Bouclier Portatif'&&S.units.some(u=>u.owner===i&&u.pos===0))ops.push({s:1.1,go:()=>artSynchro(i,k)});if(a.name==='Miroir de Mortalité'&&(S.v===2?S.units.some(u=>u.owner===i&&u.pos===0)&&p.hand.some(n=>CARDS[n].type==='ALLIE'):p.hand.some(n=>tot(CARDS[n])>=5)))ops.push({s:1,go:()=>artSynchro(i,k)})});
   if(S.v===2&&RR().hidden&&!(XP().noProbe)&&payPlan(i,{p:0,f:0,g:2})){const h=S.units.filter(u=>u.hidden&&u.owner!==i&&Math.abs(u.pos)===1);if(h.length)ops.push({s:1.05,go:()=>probe(i,'d')})}
+  if(LV(i)==='difficile')for(const o of ops)if(o.n){const c=CARDS[o.n];if(c&&c.type==='ALLIE'){const a=Math.abs(o.anc??c.anc);o.s+=(a===0?vSwing(i,c.pow):0)+(a===1?.6:a>=2?-.3:0)}}
+  if(LV(i)==='facile'){if(Math.random()<.1){await passTurn(i);return}if(Math.random()<.5)for(const o of ops)o.s=o.s>=1?1+Math.random()*3:o.s}
   ops.sort((a,b)=>b.s-a.s);
   for(const o of ops){if(o.s<1)break;const st=()=>JSON.stringify([p.hand,p.arts,p.archTap,S.active,p.accUsed,p.res,p.temp]);const before=st();const r=await o.go();if(r!==false&&st()!==before)return}
   await passTurn(i);
@@ -791,10 +815,11 @@ const hyp=()=>((S?S.v:UI.cfg.v)===2?HYP2:HYP);
 const HYP=['Une seule Ligne Temporelle partagée de −3 à +3 ; « en face » = même case.','Vortex : si un seul camp a des alliés, il inflige tout son Pouvoir (réglable ci-dessous).','Dissonance par la couleur de la carte : une carte de la chronologie opposée au jeton fait perdre 1 PS par symbole de cette couleur dans son coût (minimum 1). Paradoxe : jamais.','Cartes : valeurs des feuilles DECK PRIMUS / DECK KAËL (quand elles diffèrent de SET 1).','Recyclage : phase dédiée après la Synchronisation ; ne déclenche aucun pouvoir.','Verrouillage : l\'unité saute le prochain mouvement. Piège Temporel et Seringue : permanents.','Victoire vérifiée en fin de tour (après le mouvement) : un joueur à 0 PS peut encore se soigner pendant le tour. Pas de plafond de PS. Réserve de 12 cartes.','Une unité dans le Vortex ne peut pas être déplacée. Résidu = quand l\'unité quitte le Vortex.','Paiement automatique : couleurs d\'abord, puis génériques du tour, puis vos ressources.'];
 function setupHTML(){
   const ap=k=>{const a=DECKS[k].arch,cl=k==='Primus'?['Continuum','#3d7dff']:['Néogenèse','#e5483b'];return `<button class="ap ${UI.cfg.deck===k?'on':''}" data-a="cfg" data-k="deck" data-v="${k}"><span class="cl" style="color:${cl[1]}">${cl[0]}</span><b>${esc(a.name)}</b><p>${esc(a.text)}</p></button>`};
-  return `<section class="hero"><h1 class="ht">Stabilisez la Fracture.</h1><p>Deux Architectes, une Ligne Temporelle, un Vortex. Choisissez votre camp, vos règles, et lancez une partie de test.</p></section>
+  return `<section class="hero"><h1 class="ht">Stabilisez la Fracture.</h1><p>Deux Architectes, une Ligne Temporelle, un Vortex. Choisissez votre camp, vos règles, et lancez une partie de test.</p><button class="btn main" data-a="tab" data-v="tuto" style="margin-top:12px">Nouveau ? Apprendre à jouer en 2 minutes</button></section>
   <div class="setup"><div class="box"><h3>Nouvelle partie</h3><p class="cnt">Votre Architecte (l'autre deck est joué par l'IA ou par un second joueur) :</p><div class="archs">${ap('Primus')}${ap('Kaël')}</div>
   <div class="row" style="margin:10px 0"><span class="lbl">Règles</span><button class="btn ${UI.cfg.v===2?'on':''}" data-a="cfg" data-k="v" data-v="2">V2 · rythme rapide</button><button class="btn ${UI.cfg.v===1?'on':''}" data-a="cfg" data-k="v" data-v="1">V1 · règles d'origine</button></div>
   <div class="row" style="margin:10px 0"><span class="lbl">Adversaire</span><button class="btn ${UI.cfg.mode==='ai'?'on':''}" data-a="cfg" data-k="mode" data-v="ai">IA simple</button><button class="btn ${UI.cfg.mode==='hot'?'on':''}" data-a="cfg" data-k="mode" data-v="hot">2 joueurs, même écran</button><button class="btn ${UI.cfg.mode==='net'?'on':''}" data-a="cfg" data-k="mode" data-v="net">En ligne, 2 appareils</button></div>
+  ${UI.cfg.mode==='ai'?`<div class="row" style="margin:10px 0"><span class="lbl">Niveau de l'IA</span>${[['facile','Facile'],['normal','Normal'],['difficile','Difficile']].map(([k,l])=>`<button class="btn ${(UI.cfg.lvl||'normal')===k?'on':''}" data-a="cfg" data-k="lvl" data-v="${k}">${l}</button>`).join('')}</div>`:''}
   ${UI.cfg.v===2?`<div class="row" style="margin:10px 0"><span class="lbl">Grande Stabilisation à égalité</span><button class="btn ${UI.cfg.tourney!=='1'?'on':''}" data-a="cfg" data-k="tourney" data-v="0">Match nul (partie normale)</button><button class="btn ${UI.cfg.tourney==='1'?'on':''}" data-a="cfg" data-k="tourney" data-v="1">Effondrement (tournoi)</button></div>`:''}
   ${UI.cfg.v===1?`<div class="row" style="margin:10px 0"><span class="lbl">Vortex sans adversaire</span><button class="btn ${UI.cfg.unopposed==='full'?'on':''}" data-a="cfg" data-k="unopposed" data-v="full">Dégâts pleins</button><button class="btn ${UI.cfg.unopposed==='none'?'on':''}" data-a="cfg" data-k="unopposed" data-v="none">Aucun dégât</button></div>`:''}
   ${UI.cfg.mode==='net'?netLobbyHTML():`<button class="btn main" data-a="start">Lancer la partie</button>`} <button class="btn" data-a="gal">Illustrations des cartes</button>
@@ -807,6 +832,24 @@ function gList(){const q=norm(UI.gq||'');const f=UI.gf||{};return SET1.filter(c=
 function v2Text(c){if(c.type==='ARCHITECTE'){const d=Object.values(DECKS2).find(d=>d.arch.name===c.name),d1=Object.values(DECKS1).find(d=>d.arch.name===c.name);return d&&d1&&d.arch.text!==d1.arch.text?d.arch.text:''}const a=CARDS1[c.name],b=CARDS2[c.name];return a&&b&&a.text!==b.text?b.text:''}
 const gCount=()=>{const n=gList().length;return `${n} carte${n>1?'s':''} sur ${SET1.length}`};
 function gridHTML(){const l=gList();if(!l.length)return '<p class="cnt">Aucune carte ne correspond à cette recherche.</p>';return l.map(c=>{const v=v2Text(c);return `<div class="gitem"><span class="gno"><span>N° ${c.no}</span>${inDeck(c.name)?'<span class="in">dans la Table</span>':''}</span>${cardHTML(c)}${v?`<div class="gv2"><b>Version V2 jouée</b> : ${esc(v)}</div>`:''}</div>`}).join('')}
+
+const TLINE=(units)=>`<div class="tl">${[-2,-1,0,1,2].map(x=>`<div class="tc ${x===0?'v':''}" style="--c:${CASECOL[x]}"><b>${x===0?'Vortex':(x>0?'+':'−')+Math.abs(x)}</b><small>${x<0?'Passé':x>0?'Futur':'combat'}</small>${(units[x]||[]).map(u=>`<span class="tu ${u[0]}">${u[1]}</span>`).join('')}</div>`).join('')}</div>`;
+const TUTO=[
+ {t:'Le but du jeu',h:()=>`<p>Vous êtes un <b>Architecte du temps</b>, face à un autre Architecte. Chacun commence avec <b>15 PS</b> (Points de Stabilisation).</p>
+  <div class="tw"><div class="tk"><b>Victoire 1</b><span>Faire tomber l'adversaire à <b>0 PS</b> en gagnant les combats au Vortex.</span></div><div class="tk"><b>Victoire 2</b><span>La <b>Grande Stabilisation</b> : amener vos deux curseurs au bout de votre Chronographe, −4 côté Passé et +4 côté Futur.</span></div></div>
+  <p class="cnt">Une partie dure environ 8 tours.</p>`},
+ {t:'La Ligne Temporelle',h:()=>`<p>Le plateau est une ligne de 5 cases. Au centre, le <b>Vortex</b> : c'est là que tout se joue.</p>${TLINE({'-2':[['me','Soldat 3']],'1':[['op','?']],'0':[['me','Corvus 3'],['op','Drone 3']]})}
+  <p>Vos Alliés arrivent sur la case écrite sur leur carte (leur <b>Ancrage</b>). À la fin de chaque tour, <b>toutes les unités avancent d'une case vers le Vortex</b>.</p><p class="cnt">Un Allié posé côté Futur (+) est caché à l'adversaire jusqu'à ce qu'il entre dans le Vortex.</p>`},
+ {t:'Un tour en 3 temps',h:()=>`<ol class="tsteps"><li><b>Ouverture</b> : chacun choisit en secret son orientation (Passé, Futur ou Stabilisation), puis peut défausser 1 carte pour gagner 1 ressource.</li><li><b>Déploiement</b> : chacun son tour, jouez une carte de votre main ou passez. Quand les deux ont passé, on continue.</li><li><b>Clôture</b> : combat dans le Vortex, puis toutes les unités avancent d'une case.</li></ol>`},
+ {t:'Orientation et ressources',h:()=>`<div class="tw"><div class="tk"><b style="color:#e5483b">Passé</b><span>Votre curseur Passé avance (−1, −2…). Nouvelle case atteinte : +1 ressource <b>rouge</b> pour toujours.</span></div><div class="tk"><b style="color:#3d7dff">Futur</b><span>Votre curseur Futur avance (+1, +2…). Nouvelle case : +1 ressource <b>bleue</b>.</span></div><div class="tk"><b style="color:#f2c14e">Stabilisation</b><span>Aucun curseur ne bouge, mais vous regagnez 2 PS.</span></div></div>
+  <p>Les cartes coûtent des ressources : <span class="pip P">P</span> rouge, <span class="pip F">F</span> bleue, <span class="pip G">1</span> n'importe laquelle.</p><p class="cnt">Attention à la <b>Dissonance</b> : en Passé, jouer une carte bleue vous coûte des PS (et l'inverse en Futur).</p>`},
+ {t:'Le combat au Vortex',h:()=>`${TLINE({'0':[['me','Vous 5'],['op','Adversaire 3']]})}<p>À la Clôture, chacun additionne le Pouvoir de ses unités dans le Vortex.</p><ul class="tsteps"><li>Les deux camps ont des unités : le plus fort inflige <b>la différence</b> (ici 5 − 3 = 2 PS).</li><li>Un seul camp a des unités : il inflige <b>tout son Pouvoir</b>.</li></ul><p class="cnt">Ensuite, les unités du Vortex partent en défausse et laissent un petit jeton Écho sur leur case de départ.</p>`},
+ {t:'Les cartes',h:()=>`<div class="tw"><div class="tk"><b>Alliés</b><span>Vos unités : un Pouvoir (force au combat) et un Ancrage (case de départ).</span></div><div class="tk"><b>Événements</b><span>Un effet immédiat, puis la carte part en défausse.</span></div><div class="tk"><b>Artefacts</b><span>Des machines posées dans votre Q.G. (2 places), souvent avec une Synchro utilisable une fois par tour.</span></div></div><p>Votre <b>Architecte</b> a aussi un pouvoir. Il vous donne un <b>bonus</b> la première fois que vos curseurs atteignent −2, +2, −4 et +4.</p>`},
+ {t:'Trois conseils pour débuter',h:()=>`<ol class="tsteps"><li>Posez des Alliés proches du Vortex (Ancrage 0 ou ±1) pour frapper vite.</li><li>Alternez Passé et Futur pour gagner des ressources des deux couleurs et viser la Grande Stabilisation.</li><li>Quand vos PS baissent, choisissez Stabilisation pour souffler un tour.</li></ol><p>Le reste s'apprend en jouant : cliquez sur une carte pour la lire, et suivez les messages en haut de l'écran.</p>`}];
+function tutoHTML(){const k=Math.max(0,Math.min(TUTO.length-1,UI.ts||0)),s=TUTO[k];
+  return `<section class="tuto"><div class="tprog">${TUTO.map((x,j)=>`<button class="tdot ${j===k?'on':''} ${j<k?'done':''}" data-a="ts" data-v="${j}" aria-label="Étape ${j+1} : ${esc(x.t)}"></button>`).join('')}</div>
+  <p class="cnt">Étape ${k+1} sur ${TUTO.length}</p><h2>${s.t}</h2><div class="tbody">${s.h()}</div>
+  <div class="tnav"><button class="btn" data-a="ts" data-v="${k-1}" ${k?'':'disabled'}>Précédent</button>${k<TUTO.length-1?`<button class="btn main" data-a="ts" data-v="${k+1}">Suivant</button>`:`<button class="btn main" data-a="tplay">Jouer contre l'IA Facile</button>`}</div></section>`}
 function decksHTML(){
   const v=UI.dv||2,D=v===2?DECKS2:DECKS1,C=v===2?CARDS2:CARDS1,keys=Object.keys(D),k=D[UI.dk]?UI.dk:keys[0],d=D[k];
   const TY={ALLIE:'Alliés',EVENEMENT:'Événements',ARTEFACT:'Artefacts'};
@@ -835,10 +878,11 @@ function glossaryHTML(){const f=UI.gf||{};const chip=(k,v,l)=>`<button class="ch
   <div class="chips">${chip('clan','','Tous les clans')}${chip('clan','CONTINUUM','Continuum')}${chip('clan','NÉOGENÈSE','Néogenèse')}${chip('clan',"SYNDICAT DE L'ÉCLIPSE",'Syndicat de l\'Éclipse')}${chip('clan','NEUTRE','Neutre')}</div>
   <div class="chips">${chip('type','','Tous les types')}${chip('type','ARCHITECTE','Architectes')}${chip('type','ALLIE','Alliés')}${chip('type','EVENEMENT','Événements')}${chip('type','ARTEFACT','Artefacts')} ${chip('chrono','','Toutes chronologies')}${chip('chrono','PASSE','Passé')}${chip('chrono','FUTUR','Futur')}${chip('chrono','PARADOXE','Paradoxe')} <button class="chip ${f.deck?'on':''}" data-a="gf" data-k="deck" data-v="${f.deck?'':'1'}">Seulement les cartes de la Table</button></div>
   <span id="gcount" class="cnt">${gCount()}</span></div><div id="ggrid" class="ggrid">${gridHTML()}</div></section>`}
-const navHTML=()=>`<nav class="nav"><span class="brand">FRACTURE</span><div class="tabs" role="tablist"><button class="tab ${UI.tab!=='glo'&&UI.tab!=='decks'?'on':''}" data-a="tab" data-v="play" role="tab">Partie</button><button class="tab ${UI.tab==='decks'?'on':''}" data-a="tab" data-v="decks" role="tab">Decks</button><button class="tab ${UI.tab==='glo'?'on':''}" data-a="tab" data-v="glo" role="tab">Glossaire</button></div><span class="sub">Set 1 · L'Appel du Conseil</span></nav>`;
+const navHTML=()=>`<nav class="nav"><span class="brand">FRACTURE</span><div class="tabs" role="tablist"><button class="tab ${!['glo','decks','tuto'].includes(UI.tab)?'on':''}" data-a="tab" data-v="play" role="tab">Partie</button><button class="tab ${UI.tab==='tuto'?'on':''}" data-a="tab" data-v="tuto" role="tab">Tutoriel</button><button class="tab ${UI.tab==='decks'?'on':''}" data-a="tab" data-v="decks" role="tab">Decks</button><button class="tab ${UI.tab==='glo'?'on':''}" data-a="tab" data-v="glo" role="tab">Glossaire</button></div><span class="sub">Set 1 · L'Appel du Conseil</span></nav>`;
 function render(){
   if(UI.tab==='glo'){$.innerHTML=navHTML()+glossaryHTML()+modalHTML();return}
   if(UI.tab==='decks'){$.innerHTML=navHTML()+decksHTML()+modalHTML();return}
+  if(UI.tab==='tuto'){$.innerHTML=navHTML()+tutoHTML()+modalHTML();return}
   if(!S){$.innerHTML=navHTML()+setupHTML()+modalHTML();if(NET.role==='host')netSync();return}
   $.innerHTML=navHTML()+`<div class="top"><span class="ph">Tour ${S.turn} · ${phn()}</span><span class="sp"></span>
    ${S.mode==='net'?`<span class="netb">En ligne · partie ${esc(NET.code||'')} · vous êtes ${esc(P(UI.me).name)}${NET.err?` · <b>${esc(NET.err)}</b>`:''}</span>`:`<button class="btn" data-a="undo" ${UI.hist.length&&!UI.busy?'':'disabled'}>Annuler l'action</button>
@@ -860,6 +904,8 @@ $.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=+b.dataset.i,k=+b.dataset.k;
   if(a==='tab'){UI.tab=b.dataset.v;render();window.scrollTo(0,0);return}
   if(a==='gf'){UI.gf=UI.gf||{};UI.gf[b.dataset.k]=b.dataset.v||undefined;const g=document.getElementById('ggrid');render();return}
+  if(a==='ts'){UI.ts=Math.max(0,Math.min(TUTO.length-1,+b.dataset.v));render();window.scrollTo(0,0);return}
+  if(a==='tplay'){UI.tab='play';UI.cfg={...UI.cfg,mode:'ai',lvl:'facile',v:2};setV(2);act(()=>startGame(UI.cfg),false);return}
   if(a==='dv'){UI.dv=+b.dataset.v;render();return}
   if(a==='dk'){UI.dk=b.dataset.v;render();return}
   if(a==='gal'){UI.gal=true;render();return}
