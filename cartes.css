@@ -34,6 +34,8 @@
   --pouvoir-allie: #b3181d;        /* hexagone rouge des Alliés */
   --pouvoir-architecte: #3f8f2a;   /* étoile verte des Architectes */
   --ancrage-fond: #2a3450;         /* bulle d'Ancrage en haut à gauche */
+  --bulle-recharge: #5b3fc0;       /* Architecte : bulle Recharge (violet) */
+  --bulle-artefact: #8a5a22;       /* Architecte : bulle Artefact (bronze) */
 
   /* --- Textes --- */
   --police: Inter, Arial, sans-serif;
@@ -116,3 +118,14 @@
 .decks .darch .card{width:100%;max-width:240px}
 .decks .darch .card .cn{font-size:16px}
 .decks .darch .card .tx{font-size:12px}
+
+/* ---------- Bas des Architectes : bulles « Recharge » et « Artefact » ---------- */
+/* Recharge = en début de tour, on pioche jusqu'à avoir ce nombre de cartes en main.
+   Artefact = nombre maximum d'Artefacts en jeu. */
+.card .af{display:flex;align-items:center;gap:3px;margin:0 -1px;padding:0 3px 3px;background:#fff;font:italic 700 8px/1 var(--police);color:#222}
+.card .af i{font-style:italic}
+.card .af .lg{flex:1;text-align:center;font-style:normal;font-size:7px;color:#666;white-space:nowrap;overflow:hidden}
+.card .af .rb,.card .af .mb{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 12px/1 var(--police);color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #0005}
+.card .af .rb{background:var(--bulle-recharge,#5b3fc0)}
+.card .af .mb{background:var(--bulle-artefact,#8a5a22)}
+.card.archc .tx{padding-bottom:6px}
