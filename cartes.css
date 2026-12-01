@@ -13,8 +13,8 @@
 
 .card{
   /* --- Taille de la carte --- */
-  --carte-largeur: 150px;
-  --carte-hauteur-min: 212px;
+  --carte-largeur: 165px;
+  --carte-ratio: 0.75;         /* largeur ÷ hauteur. 0.75 = plus trapue ; 0.714 = format poker 63×88 mm ; 0.69 = format tarot */
   --cadre: #ffffff;            /* bordure blanche autour de la carte */
   --cadre-epaisseur: 4px;
   --arrondi: 10px;
@@ -57,7 +57,7 @@
 .card.PARADOXE{--cc:var(--coul-paradoxe)}
 
 /* ---------- La carte ---------- */
-.card{width:var(--carte-largeur);min-height:var(--carte-hauteur-min);border-radius:var(--arrondi);border:var(--cadre-epaisseur) solid var(--cadre);background:var(--cadre);color:#111;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0;box-shadow:0 0 0 1px #0004,0 3px 0 #0006;text-align:left;font-family:var(--police)}
+.card{width:var(--carte-largeur);aspect-ratio:var(--carte-ratio);min-height:auto;border-radius:var(--arrondi);border:var(--cadre-epaisseur) solid var(--cadre);background:var(--cadre);color:#111;display:flex;flex-direction:column;position:relative;overflow:clip;padding:0;box-shadow:0 0 0 1px #0004,0 3px 0 #0006;text-align:left;font-family:var(--police)}
 .card.PASSE,.card.FUTUR,.card.PARADOXE,.card.archc{border-color:var(--cadre)}
 .card>*:not(.im){position:relative;z-index:1}
 /* Carte impossible à jouer maintenant : image grisée, texte toujours lisible */
@@ -153,4 +153,4 @@
 .hand .card .cc{flex-direction:row;gap:2px;top:40px}
 .hand .card .cp{padding-right:5px}
 .hand .card .rib{display:none}
-.hand .card{width:var(--largeur-main,180px)}
+.hand .card{width:var(--largeur-main,180px);aspect-ratio:auto}

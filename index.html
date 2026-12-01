@@ -169,7 +169,7 @@ body{background:radial-gradient(1100px 520px at 50% -12%,#3a2a7a55,transparent 6
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1px solid var(--edge);background:var(--panel);border-radius:99px;padding:4px 12px;font-size:13px;min-height:32px}
 .chip.on{background:var(--gold);color:#1a1400;border-color:var(--gold);font-weight:600}
-.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:14px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:14px}
 .gitem{display:flex;flex-direction:column;gap:5px}
 .gitem .card{width:100%}
 .gno{font-size:11.5px;color:var(--mut);display:flex;justify-content:space-between;gap:4px}
@@ -621,6 +621,32 @@ body.ingame .popp .chw{display:none}
 .card.PARADOXE .im::before{background:var(--rift);clip-path:polygon(60.8% 0%,52.8% 30%,62.8% 52%,48.8% 100%,55.2% 100%,69.2% 52%,59.2% 30%,67.2% 0%)}
 .card.PARADOXE .im::after{background:#000;clip-path:polygon(62.2% 0%,54.2% 30%,64.2% 52%,50.2% 100%,53.8% 100%,67.8% 52%,57.8% 30%,65.8% 0%)}
 
+
+/* ---------- Fiche d'une carte ---------- */
+.gitem .card{cursor:pointer}
+.gitem .card:hover{outline:2px solid var(--txt);outline-offset:3px}
+.fov{position:fixed;inset:0;z-index:60;background:#0D0D0Cee;display:grid;place-items:center;padding:var(--s4);overflow:auto}
+.fiche{position:relative;display:grid;grid-template-columns:minmax(260px,340px) minmax(0,62ch);gap:var(--s5) var(--s6);width:min(1100px,100%);max-height:calc(100vh - 48px);overflow:auto;background:var(--surf);border:1px solid var(--line);border-top:3px solid var(--rift);padding:var(--s5);cursor:auto;outline:none}
+.fcard .card{width:100%;cursor:default}
+.fcard .card .cn{font-size:20px}.fcard .card .tx{font-size:14px}.fcard .card .ty{font-size:10px}
+.fname{font:800 clamp(48px,6vw,80px)/.9 var(--fh);text-transform:uppercase;letter-spacing:-.02em;margin:0 0 var(--s4)}
+.fstats{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s5);margin:0 0 var(--s4);padding:var(--s3) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fstats dt{font:500 11px var(--fm);text-transform:uppercase;letter-spacing:.08em;color:var(--txt2);margin-bottom:var(--s1)}
+.fstats dd{margin:0;display:flex;gap:var(--s2);flex-wrap:wrap;font-weight:600}
+.fbig{font:800 40px/1 var(--fh)!important}
+.fpip{display:inline-flex;align-items:baseline;gap:6px;font:500 13px var(--fm);text-transform:uppercase;color:var(--txt2)}
+.fpip i{font:800 32px/1 var(--fh);font-style:normal;color:var(--txt)}
+.fpip.P i,.fch.PASSE{color:#C48A50}.fpip.F i,.fch.FUTUR{color:#6E9BEA}.fch.PARADOXE{color:#9C74CC}
+.fch{font:800 32px/1 var(--fh)!important;text-transform:uppercase}
+.fh{font:500 13px var(--fm)!important;text-transform:uppercase;letter-spacing:.08em;color:var(--txt2)!important;margin:var(--s4) 0 var(--s2)}
+.ftxt{font-size:17px;line-height:1.55;margin:0}
+.ftxt .m-dec{display:inline-block;background:var(--txt);color:var(--void);padding:0 6px;font:600 12px/1.6 var(--fm);margin-right:4px}
+.ftxt .m-cle,.ftxt .m-nb{font-weight:700}.ftxt .m-ch.P{color:#C48A50}.ftxt .m-ch.F{color:#6E9BEA}.ftxt .m-ch.X{color:#9C74CC}
+.fv2{margin-top:var(--s3);padding:var(--s3);border-left:2px solid var(--rift);background:var(--void)}.fv2 p:last-child{margin:0}
+.fkw{margin:0;display:grid;gap:var(--s3)}.fkw dt{font:700 20px/1.1 var(--fh);text-transform:uppercase}.fkw dd{margin:2px 0 0;color:var(--txt2);font-size:15px}
+.fdk{display:flex;gap:var(--s3);flex-wrap:wrap;margin:0}.fdk a{text-decoration:none;border:1px solid var(--line);padding:var(--s2) var(--s3);color:var(--txt2)}.fdk a b{color:var(--txt);font:700 20px var(--fh);text-transform:uppercase;margin-right:6px}.fdk a:hover{border-color:var(--txt)}
+.fnav{grid-column:1/-1;display:flex;justify-content:space-between;gap:var(--s2);border-top:1px solid var(--line);padding-top:var(--s3)}
+@media(max-width:800px){.fiche{grid-template-columns:minmax(0,1fr);padding:var(--s4)}.fcard{max-width:260px}.fnav .btn{font-size:13px}}
 
 </style>
 <link rel="stylesheet" href="cartes.css">
@@ -1284,7 +1310,35 @@ const KW=[['Ancrage [X]','Case de départ obligatoire de l\'unité. Carte Parado
 function gList(){const q=norm(UI.gq||'');const f=UI.gf||{};return SET1.filter(c=>(!f.clan||c.clan===f.clan)&&(!f.type||c.type===f.type)&&(!f.chrono||c.chrono===f.chrono)&&(!f.deck||inDeck(c.name))&&(!q||norm(c.name+' '+c.text+' '+c.trig+' '+c.clan).includes(q)))}
 function v2Text(c){if(c.type==='ARCHITECTE'){const d=Object.values(DECKS2).find(d=>d.arch.name===c.name),d1=Object.values(DECKS1).find(d=>d.arch.name===c.name);return d&&d1&&d.arch.text!==d1.arch.text?d.arch.text:''}const a=CARDS1[c.name],b=CARDS2[c.name];return a&&b&&a.text!==b.text?b.text:''}
 const gCount=()=>{const n=gList().length;return `${n} carte${n>1?'s':''} sur ${SET1.length}`};
-function gridHTML(){const l=gList();if(!l.length)return '<p class="cnt">Aucune carte ne correspond à cette recherche.</p>';return l.map(c=>{const v=v2Text(c);return `<div class="gitem"><span class="gno"><span>N° ${c.no}</span>${inDeck(c.name)?'<span class="in">dans la Table</span>':''}</span>${cardHTML(c)}${v?`<div class="gv2"><b>Version jouée</b> : ${esc(v)}</div>`:''}</div>`}).join('')}
+
+const CHL={PASSE:'Passé',FUTUR:'Futur',PARADOXE:'Paradoxe','-':'Aucune'},TYL={ALLIE:'Allié',EVENEMENT:'Événement',ARTEFACT:'Artefact',ARCHITECTE:'Architecte'};
+const kwBase=k=>k.replace(/\s*\[.*?\]|\s*\(.*?\)/g,'').trim();
+function ficheHTML(){const l=gList(),j=l.findIndex(x=>x.name===UI.cdet);const c=j>=0?l[j]:SET1.find(x=>x.name===UI.cdet);if(!c)return '';
+  const sc=c.type==='ARCHITECTE'&&SC(c.name)||c,v2=v2Text(c),txt=norm((c.trig||'')+' '+(c.text||'')+' '+(v2||''));
+  const kws=KW.filter(([k])=>{const b=norm(kwBase(k));return b&&new RegExp('(^|[^a-z])'+b.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/e?s?$/,'')+'','i').test(txt)});
+  const decks=Object.entries(DECKS2).map(([k,d])=>{if(d.arch.name===c.name)return [k,'Architecte'];const r=d.list.find(x=>x[1]===c.name);return r?[k,r[0]+' exemplaire'+(r[0]>1?'s':'')]:null}).filter(Boolean);
+  const cost=c.cost||{p:0,f:0,g:0},tot=cost.p+cost.f+cost.g;
+  const pip=(n,cl,l)=>n?`<span class="fpip ${cl}"><i>${n}</i>${l}</span>`:'';
+  const prev=j>0?l[j-1]:null,next=j>=0&&j<l.length-1?l[j+1]:null;
+  return `<div class="fov" data-a="cdetx"><article class="fiche" role="dialog" aria-modal="true" aria-label="Fiche de ${esc(c.name)}" data-a="noop">
+   <div class="fcard">${cardHTML(sc)}</div>
+   <div class="finfo">
+    <p class="hxk">N° ${c.no} · ${esc(TYL[c.type]||c.type)} · ${esc(c.clan.charAt(0)+c.clan.slice(1).toLowerCase())}${c.rar&&c.rar!=='ARCHITECTE'?' · '+esc(c.rar.charAt(0)+c.rar.slice(1).toLowerCase()):''}</p>
+    <h2 class="fname">${esc(c.name)}</h2>
+    <dl class="fstats">
+     <div><dt>Coût</dt><dd>${tot?pip(cost.p,'P','Passé')+pip(cost.f,'F','Futur')+pip(cost.g,'G','Générique'):'<span class="fpip G"><i>0</i>Gratuit</span>'}</dd></div>
+     <div><dt>Chronologie</dt><dd class="fch ${c.chrono}">${CHL[c.chrono]||c.chrono}</dd></div>
+     ${c.type==='ALLIE'?`<div><dt>Pouvoir</dt><dd class="fbig">${esc(c.pow)}</dd></div><div><dt>Ancrage</dt><dd class="fbig">${c.chrono==='PARADOXE'&&c.anc?'±'+Math.abs(c.anc):fmt(c.anc)}</dd></div>`:''}
+     ${c.type==='ARCHITECTE'?`<div><dt>PS de départ</dt><dd class="fbig">${RULES[2].ps}</dd></div><div><dt>Recharge</dt><dd class="fbig">${sc.recharge||5}</dd></div><div><dt>Artefacts max</dt><dd class="fbig">${sc.artMax||2}</dd></div>`:''}
+    </dl>
+    <h3 class="fh">Texte</h3><p class="ftxt">${cardText(sc)}</p>
+    ${v2?`<div class="fv2"><p class="hxk">Version jouée sur le site (V2)</p><p>${esc(v2)}</p></div>`:''}
+    ${kws.length?`<h3 class="fh">Mots-clés</h3><dl class="fkw">${kws.map(([k,d])=>`<div><dt>${esc(kwBase(k))}</dt><dd>${esc(d)}</dd></div>`).join('')}</dl>`:''}
+    <h3 class="fh">Dans les decks</h3><p class="fdk">${decks.length?decks.map(([k,n])=>`<a href="#/decks" data-a="cdeck" data-v="${esc(k)}"><b>${esc(k)}</b> ${esc(n)}</a>`).join(''):'<span class="cnt">Dans aucun deck jouable pour l\'instant.</span>'}</p>
+   </div>
+   <nav class="fnav"><button class="btn" data-a="cdet" data-v="${prev?esc(prev.name):''}" ${prev?'':'disabled'}>← ${prev?esc(prev.name):'Début'}</button><button class="btn" data-a="cdetx">Fermer</button><button class="btn" data-a="cdet" data-v="${next?esc(next.name):''}" ${next?'':'disabled'}>${next?esc(next.name):'Fin'} →</button></nav>
+  </article></div>`}
+function gridHTML(){const l=gList();if(!l.length)return '<p class="cnt">Aucune carte ne correspond à cette recherche.</p>';return l.map(c=>{const v=v2Text(c);return `<div class="gitem"><span class="gno"><span>N° ${c.no}</span>${inDeck(c.name)?'<span class="in">dans la Table</span>':''}</span>${cardHTML(c,`data-a="cdet" data-v="${esc(c.name)}" aria-label="Voir la fiche de ${esc(c.name)}"`)}${v?`<div class="gv2"><b>Version jouée</b> : ${esc(v)}</div>`:''}</div>`}).join('')}
 
 const TLINE=(units)=>`<div class="tl">${[-2,-1,0,1,2].map(x=>`<div class="tc ${x===0?'v':''}" style="--c:${CASECOL[x]}"><b>${x===0?'Vortex':(x>0?'+':'−')+Math.abs(x)}</b><small>${x<0?'Passé':x>0?'Futur':'combat'}</small>${(units[x]||[]).map(u=>`<span class="tu ${u[0]}">${u[1]}</span>`).join('')}</div>`).join('')}</div>`;
 const TUTO=[
@@ -1333,7 +1387,7 @@ function glossaryHTML(){const f=UI.gf||{};const chip=(k,v,l)=>`<button class="ch
   <div class="gbar"><input id="gq" type="search" placeholder="Chercher un nom ou un effet (ex. Vortex, pioche, Instable)" value="${esc(UI.gq||'')}" aria-label="Chercher une carte">
   <div class="chips">${chip('clan','','Tous les clans')}${chip('clan','CONTINUUM','Continuum')}${chip('clan','NÉOGENÈSE','Néogenèse')}${chip('clan',"SYNDICAT DE L'ÉCLIPSE",'Syndicat de l\'Éclipse')}${chip('clan','NEUTRE','Neutre')}</div>
   <div class="chips">${chip('type','','Tous les types')}${chip('type','ARCHITECTE','Architectes')}${chip('type','ALLIE','Alliés')}${chip('type','EVENEMENT','Événements')}${chip('type','ARTEFACT','Artefacts')} ${chip('chrono','','Toutes chronologies')}${chip('chrono','PASSE','Passé')}${chip('chrono','FUTUR','Futur')}${chip('chrono','PARADOXE','Paradoxe')} <button class="chip ${f.deck?'on':''}" data-a="gf" data-k="deck" data-v="${f.deck?'':'1'}">Seulement les cartes de la Table</button></div>
-  <span id="gcount" class="cnt">${gCount()}</span></div><div id="ggrid" class="ggrid">${gridHTML()}</div></section>`}
+  <span id="gcount" class="cnt">${gCount()}</span></div><div id="ggrid" class="ggrid">${gridHTML()}</div>${UI.cdet?ficheHTML():''}</section>`}
 const PAGES=[['home','Accueil','',''],['univers','Univers','univers'],['articles','Articles','articles'],['play','Jouer','jouer'],['tuto','Tutoriel','tutoriel'],['decks','Decks','decks'],['glo','Cartes','cartes'],['acct','Compte','compte']];
 const pageOn=k=>k==='articles'?UI.tab==='articles':k===UI.tab;
 const navHTML=()=>`<div class="sbg" aria-hidden="true"><div class="sbpast"></div><div class="sbrift"><i></i></div></div><header class="site"><a class="brandw" href="#/" data-a="tab" data-v="home"><span class="brand">FRACTURE</span><span class="brands">L'Appel du Conseil</span></a><button class="menub" data-a="menu" aria-expanded="${!!UI.menu}" aria-label="Menu">${UI.menu?'✕':'☰'}</button>
@@ -1457,6 +1511,10 @@ $.addEventListener('click',e=>{
   if(a==='hset'){const anim=!document.documentElement.classList.contains('noanim');UI.modal={title:'Réglages',sub:'Ces réglages sont gardés sur cet appareil.',options:[{label:(anim?'Couper':'Activer')+' les animations',value:'anim'},{label:document.fullscreenElement?'Quitter le plein écran':'Plein écran',value:'fs'},{label:'Fermer',value:'close'}],resolve:v=>{UI.modal=null;if(v==='anim'){document.documentElement.classList.toggle('noanim');lsSet('fracture-noanim',document.documentElement.classList.contains('noanim')?'1':null)}if(v==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}render()}};render();return}
   if(a==='hart'){e.preventDefault();go(b.dataset.v?'articles':'home',b.dataset.v||null);return}
   if(a.startsWith('acct')&&window.ACCT){ACCT.click(a,b);return}
+  if(a==='noop'){if(e.target.closest('[data-a]')===b)return}
+  if(a==='cdet'){if(b.dataset.v){UI.cdet=b.dataset.v;render();const f=document.querySelector('.fiche');if(f)f.focus()}return}
+  if(a==='cdetx'){if(e.target.closest('[data-a]')!==b)return;UI.cdet=null;render();return}
+  if(a==='cdeck'){e.preventDefault();UI.cdet=null;UI.dk=b.dataset.v;go('decks');return}
   if(a==='gf'){UI.gf=UI.gf||{};UI.gf[b.dataset.k]=b.dataset.v||undefined;const g=document.getElementById('ggrid');render();return}
   if(a==='ts'){UI.ts=Math.max(0,Math.min(TUTO.length-1,+b.dataset.v));render();window.scrollTo(0,0);return}
   if(a==='tplay'){go('play');UI.cfg={...UI.cfg,mode:'ai',lvl:'facile',v:2};setV(2);act(()=>startGame(UI.cfg),false);return}
@@ -1617,6 +1675,7 @@ function netLobbyHTML(){
 window.__F={get S(){return S},act,UI,CARDS,NET,render:()=>render(),card:n=>cardHTML(SC(n)),toast:m=>toast(m),start:cfg=>act(()=>startGame(cfg),false)};
 try{window.claude?.hot?.snapshot?.(()=>S&&!UI.busy&&S.phase==='deploy'&&!isAI(S.active)?{g:JSON.stringify({S,uidc})}:{})}catch(e){}
 try{if(lsGet('fracture-noanim'))document.documentElement.classList.add('noanim')}catch(e){}
+document.addEventListener('keydown',e=>{if(!UI.cdet)return;if(e.key==='Escape'){UI.cdet=null;render()}else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const l=gList(),j=l.findIndex(x=>x.name===UI.cdet),n=l[j+(e.key==='ArrowRight'?1:-1)];if(n){UI.cdet=n.name;render()}}});
 /* infobulles [data-tip] */
 (()=>{let tb=null;const show=(el,x,y)=>{if(!tb){tb=document.createElement('div');tb.id='tipbox';document.body.appendChild(tb)}tb.textContent=el.getAttribute('data-tip');tb.classList.add('on');const r=tb.getBoundingClientRect();let L=Math.min(x+14,innerWidth-r.width-8),T=y+18;if(T+r.height>innerHeight-6)T=y-r.height-12;tb.style.left=Math.max(6,L)+'px';tb.style.top=Math.max(6,T)+'px'};
  document.addEventListener('mousemove',e=>{const el=e.target.closest&&e.target.closest('[data-tip]');if(el)show(el,e.clientX,e.clientY);else if(tb)tb.classList.remove('on')},{passive:true});
