@@ -778,6 +778,62 @@ html.lite *,html.lite *::before,html.lite *::after{animation-duration:0s!importa
 html.lite .lgapw,html.lite .lseam .core,html.lite .lt1,html.lite .ps,html.lite .ptitle,html.lite .glo h2,html.lite .tuto h2,html.lite .hsec h2{filter:none!important}
 html.lite .dial,html.lite .lbanner{transform:none!important}
 
+/* ================= Archétypes ================= */
+.arch-primus{--ac:#e8c06a;--ac2:#3d7dff;--acg:#c9953a}
+.arch-kael{--ac:#55e09a;--ac2:#e5483b;--acg:#2f9a66}
+.pl.arch-primus,.pl.arch-kael{border-color:var(--acg);background:linear-gradient(180deg,color-mix(in srgb,var(--acg) 10%,#1a1230),#120b22)}
+.pl.arch-primus .arch{background:radial-gradient(circle at 85% 20%,#c9953a33,transparent 60%),linear-gradient(160deg,#33275a,#1c1436)}
+.pl.arch-kael .arch{background:radial-gradient(circle at 85% 20%,#2f9a6640,transparent 60%),linear-gradient(160deg,#1d3a30,#101c18)}
+.pl .arch{position:relative;overflow:hidden}
+.pl .arch::after{content:attr(data-ic);position:absolute;right:-10px;bottom:-26px;font-size:96px;line-height:1;opacity:.08;pointer-events:none;color:var(--ac)}
+.pl[data-ic] .arch::after{content:""}
+.pl.arch-primus .arch::after{content:"⚙"}.pl.arch-kael .arch::after{content:"✺"}
+.pl .arch .nm{color:var(--ac,var(--laiton-c))}
+.atitle{display:block;font:600 10.5px/1.2 Oxanium,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac2,#a7a2cc);opacity:.9}
+.pl.act.arch-primus{box-shadow:inset 0 0 0 1px #0008,0 0 0 1px #e8c06a,0 0 26px #f2c14e40}
+.pl.act.arch-kael{box-shadow:inset 0 0 0 1px #0008,0 0 0 1px #55e09a,0 0 26px #2f9a6655}
+/* plateau : chaque couloir prend la teinte de son Architecte */
+.game.op-primus .board .lane.top{background:linear-gradient(180deg,#c9953a14,transparent)}
+.game.op-kael .board .lane.top{background:linear-gradient(180deg,#2f9a661c,transparent)}
+.game.me-primus .board .lane:not(.top){background:linear-gradient(0deg,#c9953a14,transparent)}
+.game.me-kael .board .lane:not(.top){background:linear-gradient(0deg,#2f9a661c,transparent)}
+.game.me-kael .banner{border-left-color:#55e09a}
+.game.me-kael .gmenu{background:linear-gradient(180deg,#c9ffe0,#55e09a 45%,#1f7a4f)!important;color:#04170d!important}
+/* écran d'entrée en partie */
+.aintro{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 40%,var(--ag1),#07050ef2 70%);animation:aiIn .5s ease-out;cursor:pointer}
+.aintro.a-primus{--ag1:#4a3410e6;--ac:#e8c06a;--ac2:#8fb4ff}
+.aintro.a-kael{--ag1:#0e3a26e6;--ac:#55e09a;--ac2:#ff8a7e}
+.aiin{max-width:620px;text-align:center;cursor:auto}
+.aik{font:700 13px Oxanium,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#d9ccf5;margin:0}
+.aiem{font-size:64px;line-height:1.1;color:var(--ac);text-shadow:0 0 30px var(--ac)}
+.ain{font:900 clamp(48px,8vw,92px)/1 Oxanium,sans-serif;margin:0;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);text-shadow:0 3px 0 #000,0 0 40px var(--ac)}
+.ait{font:700 16px Oxanium,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac2);margin:6px 0 10px}
+.aid{font:italic 600 18px/1.4 Inter,sans-serif;color:#f3ecff;margin:0 0 16px}
+.aip{text-align:left;margin:0 auto 16px;max-width:520px;padding-left:22px;line-height:1.5;color:#e6dcff}.aip li{margin:6px 0}.aip b{color:var(--ac)}
+.aivs{color:#a7a2cc;margin:0 0 18px}.aivs .c-primus{color:#e8c06a}.aivs .c-kael{color:#55e09a}
+@keyframes aiIn{from{opacity:0;transform:scale(1.04)}}
+/* moment signature de l'archétype */
+.sigfx{position:fixed;left:50%;top:38%;z-index:65;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 30px;border-radius:14px;pointer-events:none;animation:sig 1.5s ease-out forwards;text-align:center;max-width:min(560px,90vw)}
+.sigfx b{font:900 34px/1 Oxanium,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.sigfx span{font-size:13px;color:#f3ecff}
+.sigfx.s-primus{background:radial-gradient(circle,#3a2a10f0,#1a1230e0);border:2px solid #e8c06a;box-shadow:0 0 40px #f2c14e66}.sigfx.s-primus b{color:#ffd97a}
+.sigfx.s-kael{background:radial-gradient(circle,#0e3a26f0,#0b1a14e0);border:2px solid #55e09a;box-shadow:0 0 40px #2f9a6688}.sigfx.s-kael b{color:#7af0b4}
+@keyframes sig{0%{opacity:0;transform:translate(-50%,-50%) scale(.8)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}25%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%)}}
+html.noanim .sigfx{animation:none;opacity:1}
+/* écran Decks : fiche d'archétype */
+.darche{margin:14px 0 18px;padding:18px 20px;border-radius:16px;border:2px solid var(--acg);background:radial-gradient(circle at 90% 10%,color-mix(in srgb,var(--acg) 30%,transparent),transparent 55%),var(--cadre);box-shadow:inset 0 0 0 1px #0008,0 8px 20px #0008}
+.darche.a-primus{--acg:#c9953a;--ac:#e8c06a}.darche.a-kael{--acg:#2f9a66;--ac:#55e09a}
+.dah{display:flex;gap:16px;align-items:center}
+.dai{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:36px;color:#1a1004;background:radial-gradient(circle at 35% 30%,#fff,var(--ac) 50%,var(--acg));border:3px solid #0008;box-shadow:0 0 20px var(--acg)}
+.darche h3{font:800 clamp(22px,3vw,32px)/1.1 Oxanium,sans-serif;margin:2px 0;color:var(--ac)}
+.dapitch{font-size:16px;line-height:1.55;max-width:75ch;margin:12px 0}
+.dagrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:18px}
+.dagrid h4{font:700 13px Oxanium,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ac);margin:4px 0 6px}
+.dagrid ol{margin:0;padding-left:20px;line-height:1.5}.dagrid ol b{color:var(--ac)}.dagrid p{margin:0 0 8px;color:#d9ccf5}
+.dacles{display:flex;flex-wrap:wrap;gap:6px}
+.prop2{font-size:11.5px;color:#a7a2cc;margin:10px 0 0;font-style:italic}
+@media(max-width:800px){.dagrid{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 <link rel="stylesheet" href="cartes.css">
 <div id="loader" aria-hidden="true"><div class="ldg"></div><div class="ldt">FRACTURE</div><div class="ldbar"><i></i></div><div class="ldm">Synchronisation du Chronographe…</div></div>
@@ -888,7 +944,7 @@ const P=i=>S.players[i];
 const pw=u=>Math.max(0,u.base+u.tmp);
 const isAI=i=>S.players[i].ai;
 
-function log(m,cls=''){S.log.unshift({t:S.turn,m,cls});if(S.log.length>300)S.log.length=300}
+function log(m,cls=''){S.log.unshift({t:S.turn,m,cls});sigFx(m);if(S.log.length>300)S.log.length=300}
 function toast(m){UI.toast=m;render();setTimeout(()=>{if(UI.toast===m){UI.toast=null;render()}},2200)}
 
 /* ---------- prompts (UI ou IA) ---------- */
@@ -1347,6 +1403,26 @@ function chronoHTML(p){const C=RR().chrono,an=p.arch.name,B=(S.v===2&&!XP().noBo
   return `<div class="chg ${st.cls} ${mine?'chg-me':'chg-op'}" data-tip="${esc(`Chronographe de ${an} : deux curseurs indépendants, Passé jusqu'à −${C} et Futur jusqu'à +${C}. Les cases ★ donnent un bonus propre à ${an}.`)}">
    <div class="chh"><span class="chi">${st.ic}</span><span class="cht"><span class="chx">Chrono </span><b>${esc(an)}</b></span><span class="chw">${mine?'vous':'adverse'}</span><span class="chp" data-tip="Grande Stabilisation : ${prog} pas sur ${2*C}">${prog}/${2*C}</span></div>
    ${row('Passé',-p.cur.p,-p.reach.p,'p')}${row('Futur',p.cur.f,p.reach.f,'f')}</div>`}
+
+/* ---------- Archétypes : l'identité de chaque deck (noms et devises proposés, à valider par Doc) ---------- */
+const ARCH={
+ 'Primus':{slug:'primus',titre:"L'Horloger",arche:'Contrôle',ic:'⚙',devise:"« Rien n'arrive avant l'heure que j'ai fixée. »",diff:2,
+  pitch:"Vous jouez le temps lui-même. Vous ralentissez l'adversaire, verrouillez ses unités et n'envoyez les vôtres au Vortex qu'au moment parfait.",
+  plan:["<b>Ralentissez</b> : Régression, Verrouillage et Piège Temporel cassent le rythme adverse.","<b>Placez</b> : la Synchro de Primus avance ou retarde une unité au bon moment.","<b>Frappez au bon tour</b> et piochez avec les Archivistes et la Synchronisatrice."],
+  forces:'Contrôle de la Ligne, pioche, coups précis',faibles:'Alliés fragiles, demande de bien calculer',cles:['Verrouillage','Piege Temporel','Synchronisatrice','Voltigeur']},
+ 'Kaël':{slug:'kael',titre:'Le Revenant',arche:'Usure',ic:'✺',devise:"« Ce qui tombe se relève. »",diff:2,
+  pitch:"Vous jouez la chair qui refuse de mourir. Vos Alliés tombent, nourrissent les autres et reviennent, Instables mais enragés, jusqu'à épuiser l'adversaire.",
+  plan:["<b>Échangez sans regret</b> : chaque Allié qui tombe nourrit Charognard et Corvus.","<b>Ramenez vos morts</b> : le Revenant et Nécrosynthèse les remettent en jeu, Instables.","<b>Grignotez</b> les PS adverses avec Porte-Cendres, Cobaye N°237 et Cavalier du Néant."],
+  forces:'Valeur sur la durée, dégâts directs',faibles:'Les Instables finissent exilés, défausse vulnérable',cles:['Charognard','Corvus','Nécrosynthèse','Seringue de Rage']}};
+const AR=n=>ARCH[n]||{slug:'autre',titre:'',arche:'',ic:'◇',devise:'',plan:[],cles:[]};
+function introHTML(){const me=P(ME()),op=P(1-ME()),a=AR(me.arch.name),b=AR(op.arch.name);
+  return `<div class="aintro a-${a.slug}" data-a="introx"><div class="aiin">
+   <p class="aik">Vous jouez</p><div class="aiem">${a.ic}</div><h2 class="ain">${esc(me.arch.name)}</h2><p class="ait">${esc(a.titre)} · Archétype ${esc(a.arche)}</p><p class="aid">${esc(a.devise)}</p>
+   <ol class="aip">${a.plan.map(x=>`<li>${x}</li>`).join('')}</ol>
+   <p class="aivs">contre <b class="c-${b.slug}">${esc(op.arch.name)}, ${esc(b.titre)}</b> (${esc(b.arche)})</p>
+   <button class="btn main" data-a="introx">Entrer dans la faille</button></div></div>`}
+function sigFx(m){const k=/Kaël le Revenant|Bonus de Kaël/.test(m)?'kael':/Synchro de Primus|Bonus de Primus/.test(m)?'primus':null;if(!k||typeof UI==='undefined')return;
+  UI.sig={k,t:k==='kael'?'Le Revenant':"L'Horloger",m,id:Date.now()};try{SND.play(k)}catch(e){}setTimeout(()=>{if(UI.sig&&Date.now()-UI.sig.id>=1500){UI.sig=null;try{render()}catch(e){}}},1600)}
 function playerHTML(i){
   const p=P(i),me=S.active===i&&S.phase==='deploy',ok=canAct(i);
   const nP=p.res.filter(r=>r.t==='P'&&!r.tap).length,nF=p.res.filter(r=>r.t==='F'&&!r.tap).length;
@@ -1354,8 +1430,8 @@ function playerHTML(i){
   const ai=archInfo(i);
   const t=p.temp,tmp=[t.P&&`${t.P} Passé`,t.F&&`${t.F} Futur`,t.G&&`${t.G} Générique`].filter(Boolean).join(', ');
   const orient=p.orient?`<span class="tag ${p.immune?'S':p.orient}">${p.immune&&p.orient!=='S'?'Stab. + '+ORLBL[p.orient]:ORLBL[p.orient]}</span>`:'<span class="tag">Orientation ?</span>';
-  return `<section class="pl ${me?'act':''} ${i===ME()?'pme':'popp'}">
-  <div class="arch"><div class="nm"><span>${esc(p.name)}${S.mode==='net'&&i===UI.me?' (vous)':''} · ${esc(p.arch.name)}</span>${S.first===i?'<span class="tag S">1er</span>':''}</div>
+  return `<section class="pl ${me?'act':''} ${i===ME()?'pme':'popp'} arch-${AR(p.arch.name).slug}" data-ic="${AR(p.arch.name).ic}">
+  <div class="arch"><div class="nm"><span>${esc(p.name)}${S.mode==='net'&&i===UI.me?' (vous)':''} · ${esc(p.arch.name)}<small class="atitle">${esc(AR(p.arch.name).titre)}${AR(p.arch.name).arche?' · '+esc(AR(p.arch.name).arche):''}</small></span>${S.first===i?'<span class="tag S">1er</span>':''}</div>
    <div class="row"><span class="ps">${p.ps}<small> PS</small></span>${UI.test?`<span class="tools"><button data-a="ps" data-i="${i}" data-v="-1">−</button><button data-a="ps" data-i="${i}" data-v="1">+</button><button data-a="drawt" data-i="${i}">Piocher</button></span>`:''}</div>
    <div class="row">${orient}${S.passed[i]&&S.phase==='deploy'?'<span class="tag">a passé</span>':''}</div>
    ${chronoHTML(p)}
@@ -1501,7 +1577,7 @@ function decksHTML(){
     return `<h3 class="dh">${TY[ty]} <span class="cnt">${n}</span></h3><div class="ggrid">${l.map(r=>`<div class="gitem"><span class="gno"><span class="dq">${r.n} ×</span><span>${r.c.type==='ALLIE'?`Pouvoir ${esc(r.c.pow)}`:''}</span></span>${cardHTML(r.c)}</div>`).join('')}</div>`};
   return `<section class="glo decks"><h2>Decks</h2><p class="lead">Les decks jouables, carte par carte.</p>
   <div class="chips">${keys.map(x=>`<button class="chip ${x===k?'on':''}" data-a="dk" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-  <div class="dtop"><div class="darch">${cardHTML(arch)}</div><div class="dstats box">
+  ${(()=>{const A=AR(d.arch.name);return `<div class="darche a-${A.slug}"><div class="dah"><span class="dai">${A.ic}</span><div><p class="htag">Archétype ${esc(A.arche)}</p><h3>${esc(k)}, ${esc(A.titre)}</h3><p class="hq">${esc(A.devise)}</p></div></div><p class="dapitch">${esc(A.pitch)}</p><div class="dagrid"><div><h4>Plan de jeu</h4><ol>${A.plan.map(x=>`<li>${x}</li>`).join('')}</ol></div><div><h4>Forces</h4><p>${esc(A.forces)}</p><h4>Faiblesses</h4><p>${esc(A.faibles)}</p></div><div><h4>Cartes clés</h4><div class="dacles">${A.cles.map(n=>`<button class="chip" data-a="cdet2" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div></div></div><p class="prop2">Noms d'archétype et devises proposés, à valider.</p></div>`})()}<div class="dtop"><div class="darch">${cardHTML(arch)}</div><div class="dstats box">
    <h3>${esc(k)} · ${total} cartes</h3><p class="cnt">${esc(d.arch.clan.charAt(0)+d.arch.clan.slice(1).toLowerCase())}</p>
    <div class="dsum">${['ALLIE','EVENEMENT','ARTEFACT'].map(ty=>`<div><b>${by(ty).reduce((s,r)=>s+r.n,0)}</b><span>${TY[ty]}</span></div>`).join('')}</div>
    <p class="lbl" style="margin:12px 0 6px">Courbe de coût (coût total)</p><div class="curve">${curve.map((n,x)=>`<div class="cb"><span class="cn2">${n}</span><i style="height:${Math.round(n/mx*72)+2}px"></i><span>${x===5?'5+':x}</span></div>`).join('')}</div>
@@ -1536,7 +1612,7 @@ const SND={on:false,mus:false,ctx:null,m:null,
  ac(){if(!this.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;this.ctx=new C()}if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx},
  tone(f1,f2,d,type,g){const c=this.ac();if(!c)return;const o=c.createOscillator(),v=c.createGain(),t=c.currentTime;o.type=type||'triangle';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g||.06,t+.008);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(c.destination);o.start(t);o.stop(t+d+.02)},
  noise(d,g,fq){const c=this.ac();if(!c)return;const b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),a=b.getChannelData(0);for(let k=0;k<a.length;k++)a[k]=(Math.random()*2-1)*(1-k/a.length);const n=c.createBufferSource(),fl=c.createBiquadFilter(),v=c.createGain();n.buffer=b;fl.type='bandpass';fl.frequency.value=fq||900;fl.Q.value=.8;v.gain.value=g||.08;n.connect(fl).connect(v).connect(c.destination);n.start()},
- play(k){if(!this.on)return;try{if(k==='click')this.tone(880,520,.07,'triangle',.05);else if(k==='main'){this.tone(330,660,.18,'sawtooth',.035);this.tone(495,990,.22,'triangle',.04)}else if(k==='scene'){this.noise(.45,.07,700);this.tone(140,70,.4,'sine',.07)}else if(k==='open')this.tone(520,780,.12,'triangle',.05)}catch(e){}},
+ play(k){if(!this.on)return;try{if(k==='click')this.tone(880,520,.07,'triangle',.05);else if(k==='main'){this.tone(330,660,.18,'sawtooth',.035);this.tone(495,990,.22,'triangle',.04)}else if(k==='scene'){this.noise(.45,.07,700);this.tone(140,70,.4,'sine',.07)}else if(k==='open')this.tone(520,780,.12,'triangle',.05);else if(k==='primus'){[0,.12,.24].forEach(d=>setTimeout(()=>this.tone(2200,1800,.04,'square',.03),d*1000));this.tone(660,330,.5,'triangle',.05)}else if(k==='kael'){this.noise(.6,.09,260);this.tone(90,55,.6,'sawtooth',.05)}}catch(e){}},
  music(on){this.mus=on;if(!on){if(this.m){const t=this.ctx.currentTime;this.m.g.gain.setTargetAtTime(0,t,.4);const m=this.m;setTimeout(()=>{m.nodes.forEach(n=>{try{n.stop()}catch(e){}});clearInterval(m.iv)},1500);this.m=null}return}
   const c=this.ac();if(!c||this.m)return;const g=c.createGain();g.gain.value=0;g.connect(c.destination);g.gain.setTargetAtTime(.05,c.currentTime,2);
   const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=420;lp.connect(g);const lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=.07;lg.gain.value=180;lfo.connect(lg).connect(lp.frequency);lfo.start();
@@ -1659,7 +1735,7 @@ function render(){
   const ent=UI.lastTab!==UI.tab;UI.lastTab=UI.tab;
   if(pg){$.innerHTML=bgHTML()+sceneBar()+`<main class="scene page page-${UI.tab} ${ent?'enter':''}"><div class="scin">${pg()}</div></main>`+modalHTML()+(UI.toast?`<div class="toast">${esc(UI.toast)}</div>`:'')+(ent?wipeHTML():'');sceneFx(ent);return}
   if(!S){$.innerHTML=bgHTML()+sceneBar()+`<main class="scene page page-setup ${ent?'enter':''}"><div class="scin">${setupHTML()}</div></main>`+modalHTML()+(ent?wipeHTML():'');sceneFx(ent);if(NET.role==='host')netSync();return}
-  $.innerHTML=bgHTML()+`<div class="game ${ent?'enter':''}"><div class="top"><button class="btn gmenu" data-a="pause" title="Menu (Échap)">☰ Menu</button><span class="ph">Tour ${S.turn} · ${phn()}</span><span class="sp"></span>
+  $.innerHTML=bgHTML()+`<div class="game ${ent?'enter':''} me-${AR(P(ME()).arch.name).slug} op-${AR(P(1-ME()).arch.name).slug}"><div class="top"><button class="btn gmenu" data-a="pause" title="Menu (Échap)">☰ Menu</button><span class="ph">Tour ${S.turn} · ${phn()}</span><span class="sp"></span>
    ${S.mode==='net'?`<span class="netb">En ligne · partie ${esc(NET.code||'')} · vous êtes ${esc(P(UI.me).name)}${NET.err?` · <b>${esc(NET.err)}</b>`:''}</span>`:`<button class="btn" data-a="undo" ${UI.hist.length&&!UI.busy?'':'disabled'}>Annuler l'action</button>
    <button class="btn ${UI.test?'on':''}" data-a="test">Outils de test</button>`}
    ${UI.test?`<button class="btn ${UI.peek?'on':''}" data-a="peek">Voir toutes les mains</button>`:''}
@@ -1669,7 +1745,7 @@ function render(){
   <div class="grid"><div>${playerHTML(1-ME())}${boardHTML()}${playerHTML(ME())}</div>
   <aside class="side"><div class="box"><h3>Journal</h3><div class="log">${S.log.map(l=>`<div class="${l.cls}"><span class="t">T${l.t}</span>${esc(l.m)}</div>`).join('')}</div></div>
   ${S.v===1?`<div class="box cnt">Vortex sans adversaire : <b>${S.opts.unopposed==='full'?'dégâts pleins':'aucun dégât'}</b> <button class="btn" style="min-height:26px;padding:1px 8px" data-a="unopp">changer</button></div>`:`<div class="box cnt"><b>Règles</b> : 15 PS plafonnés, ligne −2 à +2, Chronographe ±4, Recyclage 1 carte, bluff d'orientation, Futur caché, accès Passé/Futur, Échos.</div>`}</aside></div>
-  </div>${modalHTML()}${UI.toast?`<div class="toast">${esc(UI.toast)}</div>`:''}`;
+  </div>${modalHTML()}${UI.toast?`<div class="toast">${esc(UI.toast)}</div>`:''}${UI.intro&&S.phase!=='over'?introHTML():''}${UI.sig&&Date.now()-UI.sig.id<1500?`<div class="sigfx s-${UI.sig.k}" aria-live="polite"><b>${UI.sig.t}</b><span>${esc(UI.sig.m)}</span></div>`:''}`;
   if(NET.role==='host')netSync();
   if(S.phase==='over'&&window.ACCT)ACCT.over();
 }
@@ -1685,6 +1761,7 @@ $.addEventListener('click',e=>{
   if(a==='hart'){e.preventDefault();go(b.dataset.v?'articles':'home',b.dataset.v||null);return}
   if(a.startsWith('acct')&&window.ACCT){ACCT.click(a,b);return}
   if(a==='noop'){if(e.target.closest('[data-a]')===b)return}
+  if(a==='cdet2'){UI.cdet=b.dataset.v;go('glo');return}
   if(a==='cdet'){if(b.dataset.v){UI.cdet=b.dataset.v;render();const f=document.querySelector('.fiche');if(f)f.focus()}return}
   if(a==='cdetx'){if(e.target.closest('[data-a]')!==b)return;UI.cdet=null;render();return}
   if(a==='cdeck'){e.preventDefault();UI.cdet=null;UI.dk=b.dataset.v;go('decks');return}
@@ -1697,7 +1774,8 @@ $.addEventListener('click',e=>{
   if(a==='galx'){UI.gal=false;render();return}
   if(a==='artrm'){delete USERART[b.dataset.n];saveArt();render();return}
   if(a==='cfg'){UI.cfg[b.dataset.k]=b.dataset.k==='v'?+b.dataset.v:b.dataset.v;setV(UI.cfg.v);render();return}
-  if(a==='start'){if(UI.cfg.mode==='net')return;act(()=>startGame(UI.cfg),false);return}
+  if(a==='start'){if(UI.cfg.mode==='net')return;UI.intro=true;setTimeout(()=>{if(UI.intro){UI.intro=false;render()}},7000);act(()=>startGame(UI.cfg),false);return}
+  if(a==='introx'){UI.intro=false;render();return}
   if(a==='mopt'){const o=UI.modal.options[k];if(o.value==='close'){UI.modal=null;render();return}UI.modal.resolve(o.value);return}
   if(a==='msel'){const s=UI.modal.sel;if(s.has(k))s.delete(k);else{if(s.size>=UI.modal.max)s.clear();s.add(k)}render();return}
   if(a==='mok'){UI.modal.resolve([...UI.modal.sel]);return}
