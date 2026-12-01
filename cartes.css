@@ -41,7 +41,11 @@
   --police: Inter, Arial, sans-serif;
   --taille-nom: 12.5px;
   --taille-type: 8px;
-  --taille-texte: 10.5px;
+  --taille-texte: 11px;           /* texte des cartes (glossaire, decks, accueil) */
+  --taille-texte-main: 13px;      /* texte des cartes EN MAIN pendant la partie (elles sont réduites à l'écran) */
+  --illustration-main: 46px;      /* hauteur d'image des cartes en main pendant la partie */
+  --largeur-main: 180px;          /* largeur des cartes en main (plus large = moins de lignes) */
+  --interligne: 1.28;
   --taille-pouvoir: 20px;
   --hauteur-illustration: 88px;    /* espace minimum laissé à l'image */
 }
@@ -56,7 +60,10 @@
 .card{width:var(--carte-largeur);min-height:var(--carte-hauteur-min);border-radius:var(--arrondi);border:var(--cadre-epaisseur) solid var(--cadre);background:var(--cadre);color:#111;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0;box-shadow:0 0 0 1px #0004,0 3px 0 #0006;text-align:left;font-family:var(--police)}
 .card.PASSE,.card.FUTUR,.card.PARADOXE,.card.archc{border-color:var(--cadre)}
 .card>*:not(.im){position:relative;z-index:1}
-.card.no{opacity:.55}
+/* Carte impossible à jouer maintenant : image grisée, texte toujours lisible */
+.card.no{opacity:1;filter:none}
+.card.no .im{filter:grayscale(1) brightness(.55)}
+.card.no .cn{color:#555}
 
 /* ---------- Illustration (pleine carte, derrière tout le reste) ---------- */
 .card .im{position:absolute;inset:0;height:auto;border:0;background:#1b1830;z-index:0;border-radius:calc(var(--arrondi) - 4px) calc(var(--arrondi) - 4px) 0 0}
@@ -103,9 +110,16 @@
 .card.archc .pwb span{font-size:calc(var(--taille-pouvoir) - 2px)}
 
 /* ---------- Cadre de texte (avec engrenages) ---------- */
-.card .tx{margin:0 -1px;background:#fff;border-top:1.5px solid #fff;border-radius:6px 6px 0 0;padding:7px 8px 14px;font:500 var(--taille-texte)/1.3 var(--police);color:#111;flex:0 0 auto;min-height:62px;box-shadow:0 -1px 0 #0003}
+.card .tx{margin:0 -1px;background:#fff;border-top:1.5px solid #fff;border-radius:6px 6px 0 0;padding:7px 8px 14px;font:500 var(--taille-texte)/var(--interligne) var(--police);color:#111;flex:0 0 auto;min-height:62px;box-shadow:0 -1px 0 #0003}
 .card .tx.hasb{padding-top:15px}      /* place pour le badge de Pouvoir */
 .card .tx b{font-weight:800}
+/* Mots-clés en gras dans le texte des cartes
+   .m-dec = déclencheur (SYNCHRO, IMPACT…) · .m-cle = mot-clé · .m-nb = nombres (+1 Pouvoir, 2 PS…) · .m-ch = Passé / Futur / Paradoxe */
+.card .tx .m-dec{display:inline-block;background:#111;color:#fff;border-radius:4px;padding:1px 5px 0;font-size:.82em;letter-spacing:.04em;text-transform:uppercase;margin-right:2px}
+.card .tx .m-cle{font-weight:800;color:#000}
+.card .tx .m-nb{font-weight:800;color:#000;white-space:nowrap}
+.card .tx .m-ch{font-weight:800}
+.card .tx .m-ch.P{color:var(--coul-passe)}.card .tx .m-ch.F{color:var(--coul-futur)}.card .tx .m-ch.X{color:var(--coul-paradoxe)}
 .card .tx .gear{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-style:normal;font-size:8px;letter-spacing:-.5px;color:#666;line-height:1;white-space:nowrap}
 .card .tx::before,.card .tx::after{content:"⚙";position:absolute;top:-6px;font-size:12px;color:#888;line-height:1;background:#fff;border-radius:50%}
 .card .tx::before{left:1px}.card .tx::after{right:1px}
@@ -129,3 +143,14 @@
 .card .af .rb{background:var(--bulle-recharge,#5b3fc0)}
 .card .af .mb{background:var(--bulle-artefact,#8a5a22)}
 .card.archc .tx{padding-bottom:6px}
+
+/* ---------- Cartes en main pendant la partie : texte plus grand, image plus courte ---------- */
+.hand .card .tx{font-size:var(--taille-texte-main);font-weight:500;padding-left:6px;padding-right:6px}
+.hand .card .sp{flex-basis:var(--illustration-main)}
+.hand .card .tx .gear,.hand .card .af .lg{display:none}
+.hand .card .tx{padding-bottom:6px;min-height:0}
+.hand .card .cr span:nth-child(2){visibility:hidden}
+.hand .card .cc{flex-direction:row;gap:2px;top:40px}
+.hand .card .cp{padding-right:5px}
+.hand .card .rib{display:none}
+.hand .card{width:var(--largeur-main,180px)}

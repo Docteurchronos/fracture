@@ -318,8 +318,8 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center}
  body.ingame .pme .arch .chrono i{height:14px;line-height:14px}
  body.ingame .u{font-size:12px}
 }
-@media (min-width:1000px) and (min-height:600px) and (max-height:820px){body.ingame{--zm:.62}body.ingame .pme .arch{gap:3px}}
-@media (min-width:1000px) and (min-height:600px) and (max-height:740px){body.ingame{--zm:.55}body.ingame .banner{min-height:38px;padding:4px 10px}body.ingame .popp .arch .chrono i{height:12px;line-height:12px}}
+@media (min-width:1000px) and (min-height:600px) and (max-height:820px){body.ingame{--zm:.68}body.ingame .pme .arch{gap:3px}}
+@media (min-width:1000px) and (min-height:600px) and (max-height:740px){body.ingame{--zm:.6}body.ingame .banner{min-height:38px;padding:4px 10px}body.ingame .popp .arch .chrono i{height:12px;line-height:12px}}
 @media (min-width:1000px) and (min-height:900px){body.ingame{--zm:.8}body.ingame .u{font-size:14px;padding:5px 7px}body.ingame .u .pw{font-size:17px}}
 @media (min-width:1000px) and (min-height:1050px){body.ingame{--zm:.9}}
 
@@ -847,6 +847,20 @@ function canAct(i){return canActE(i)&&(S.mode!=='net'||i===UI.me)}
 /* ---------- rendu ---------- */
 const CLANEMB={CONTINUUM:'⚙','NÉOGENÈSE':'✺',"SYNDICAT DE L'ÉCLIPSE":'◐',NEUTRE:'◇'};
 const CLANCLS=c=>({CONTINUUM:'k-cont','NÉOGENÈSE':'k-neo',"SYNDICAT DE L'ÉCLIPSE":'k-ecl',NEUTRE:'k-neu'}[c]||'k-neu');
+const KWRE=new RegExp('(?<![\\p{L}])(Grande Stabilisation|Ancrage|Arrivage|Impacts?|Brèches?|Failles?|Résidus?|Instables?|Synchros?|Passifs?|Vortex|Dissonance|Chronographe|Recyclage|Échos?|Exil|Exilée?s?|Superposition|Révélation|Leurres?|Stabilisation|Surcharge|Effondrement Temporel|Affrontement)(?![\\p{L}])','giu');
+const CHRE=new RegExp('(?<![\\p{L}])(Passé|Futur|Paradoxe)(?![\\p{L}])','gu');
+const NUMRE=/([+−-]\s?\d+\s?(?:Pouvoir|PS|cartes?|cases?)|\d+\s?(?:PS|ressources?(?: génériques?)?|cartes?|cases?|dégâts?|Pouvoir))/g;
+function cardText(c){
+  let s=String(c.text||'Aucun effet.').trim();
+  const tr=c.trig?String(c.trig):'';
+  const nrm=x=>x.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase();
+  let tl=tr;
+  if(tr){const m=s.match(/^([^:]{2,20})\s*:\s*/);if(m&&nrm(m[1].trim())===nrm(tr))s=s.slice(m[0].length);
+   const m2=s.match(/^(\S+)\s*([+−-]?\d+)\s*[.:]\s*/);if(m2&&nrm(m2[1])===nrm(tr)){tl=tr+' '+m2[2];s=s.slice(m2[0].length)}}
+  let h=esc(s).replace(/\n/g,'<br>');
+  h=h.replace(NUMRE,'<b class="m-nb">$1</b>').replace(KWRE,'<b class="m-cle">$1</b>').replace(CHRE,m=>`<b class="m-ch ${({Passé:'P',Futur:'F',Paradoxe:'X'})[m]}">${m}</b>`);
+  return (tl?`<b class="m-dec">${esc(tl)}</b> `:'')+h;
+}
 function cardHTML(c,attrs='',cls=''){
   if(!c)return '';
   const ty={ALLIE:'Allié',EVENEMENT:'Événement',ARTEFACT:'Artefact',ARCHITECTE:'Architecte'}[c.type]||c.type;
@@ -860,7 +874,7 @@ function cardHTML(c,attrs='',cls=''){
   <div class="ty"><span>${esc(ty)}${chl?' '+esc(chl):''}</span></div>${cost}
   <div class="sp"></div>
   ${al||ar?`<div class="pwb" title="${ar?'Points de Stabilisation':'Pouvoir'}"><span>${esc(c.pow)}</span></div>`:''}
-  <div class="tx ${al||ar?'hasb':''}">${c.trig?`<b>${esc(c.trig)} :</b> `:''}${esc(c.text||'Aucun effet.')}${ar?'':'<i class="gear">━━ ⚙⚙ ━━</i>'}</div>${ar?`<div class="af"><span class="rb" title="Recharge : en début de tour, piochez jusqu'à avoir ce nombre de cartes en main">${c.recharge||5}</span><i>Recharge</i><span class="lg">━ ⚙⚙ ━</span><i>Artefact</i><span class="mb" title="Nombre maximum d'Artefacts en jeu">${c.artMax||2}</span></div>`:''}
+  <div class="tx ${al||ar?'hasb':''}">${cardText(c)}${ar?'':'<i class="gear">━━ ⚙⚙ ━━</i>'}</div>${ar?`<div class="af"><span class="rb" title="Recharge : en début de tour, piochez jusqu'à avoir ce nombre de cartes en main">${c.recharge||5}</span><i>Recharge</i><span class="lg">━ ⚙⚙ ━</span><i>Artefact</i><span class="mb" title="Nombre maximum d'Artefacts en jeu">${c.artMax||2}</span></div>`:''}
   <div class="cr"><span>${new Date().getFullYear()} Fracture</span><span>${esc(clan)}</span><span>Art : IA</span></div></button>`;
 }
 function chronoHTML(p){const C=RR().chrono;
