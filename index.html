@@ -388,6 +388,62 @@ body.onhome .wrap{padding-top:0}
 .btn.main:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
 .btn.main:active:not(:disabled){transform:translateY(2px);box-shadow:inset 0 2px 0 #fff9,0 1px 0 #2a1604}
 
+/* ---- accueil : menu de jeu sur un seul écran ---- */
+body.onhome{overflow:hidden}
+body.onhome .wrap{padding:0;max-width:none}
+body.onhome .launch{margin:0;height:100vh;height:100dvh;min-height:0;border:0;display:flex;flex-direction:column;align-items:stretch;place-items:normal}
+.ltop{position:relative;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 18px;background:linear-gradient(180deg,#0b0816e6,#0b081600)}
+.lplayer{display:flex;align-items:center;gap:10px;text-decoration:none;color:#f3e9ff;padding:5px 14px 5px 5px;border-radius:30px;background:linear-gradient(180deg,#2c2148,#160f2a);border:2px solid #7a5520;box-shadow:inset 0 1px 0 #fff2,0 4px 10px #0008}
+.lplayer:hover{border-color:#e0b04a}
+.lav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px Oxanium,sans-serif;background:radial-gradient(circle at 35% 30%,#ffe8a8,#c88a24 60%,#6b4a1c);color:#2a1604;border:2px solid #4a2e0b}
+.lwho{display:flex;flex-direction:column;line-height:1.1}.lwho b{font:700 14px Oxanium,sans-serif}.lwho small{font-size:11px;color:#e0b04a;letter-spacing:.06em;text-transform:uppercase}
+.lsp{flex:1}
+.lset{width:44px;height:44px;border-radius:50%;padding:7px;color:#e0b04a;background:radial-gradient(circle at 35% 30%,#3a2d5c,#160f2a);border:2px solid #7a5520;box-shadow:0 4px 10px #0008;cursor:pointer}
+.lset svg{width:100%;height:100%;display:block;transition:transform .6s}.lset:hover svg{transform:rotate(120deg)}
+.lstage{flex:1;min-height:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 24px}
+.lcenter{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0}
+.lcenter .ltitle{text-align:center}
+.lcenter .lt1{font-size:min(clamp(44px,8.5vh,96px),15vw)}
+.lcenter .lt2{margin-top:4px}.lcenter .lt2 span{font-size:clamp(12px,1.8vh,18px);padding:7px 30px}
+.dial{--d:min(58vh,520px);position:relative;width:var(--d);height:var(--d);margin-top:14px;flex:0 0 auto}
+.dgear{position:absolute;inset:-4%;color:#8a6224;filter:drop-shadow(0 8px 18px #000c);animation:spin 90s linear infinite}
+.dgear svg{width:100%;height:100%}
+.dface{position:absolute;inset:5%;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle at 50% 40%,#3a2a60 0,#1c1336 55%,#0e0920 100%);
+ border:6px solid #c9953a;box-shadow:inset 0 0 0 3px #4a2e0b,inset 0 0 0 9px #e8c06a55,inset 0 0 60px #000c,inset 0 0 120px #a463ff33,0 0 0 3px #4a2e0b}
+.dticks{position:absolute;inset:4%;border-radius:50%}
+.dticks i{position:absolute;left:50%;top:0;width:2px;height:6px;margin-left:-1px;background:#c9953a88;transform-origin:50% calc(var(--d)*0.405)}
+.dticks i.big{height:14px;width:4px;margin-left:-2px;background:#e8c06a}
+.dhand{position:absolute;left:50%;top:50%;transform-origin:50% 100%;border-radius:4px;background:linear-gradient(#ffe8a8,#a8741f);opacity:.35}
+.dhand.h1{width:6px;height:38%;margin:-38% 0 0 -3px;animation:spin 60s linear infinite}
+.dhand.h2{width:4px;height:44%;margin:-44% 0 0 -2px;animation:spin 12s linear infinite;background:linear-gradient(#c9a0ff,#6a37b8)}
+.dmenu{position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px);width:62%}
+.dmenu .lbtn{min-height:clamp(40px,6vh,56px);font-size:clamp(14px,2vh,19px)}
+.dmenu .lbtn.main{min-height:clamp(58px,9.5vh,92px);font-size:clamp(24px,4.4vh,40px)}
+.lbanner{display:flex;flex-direction:column;gap:clamp(14px,3vh,30px);align-items:center;align-self:start;margin-top:clamp(20px,6vh,70px);
+ padding:26px 14px 46px;width:150px;justify-self:center;background:linear-gradient(180deg,#5a1f2a,#3a1220 60%,#2a0c18);
+ border:3px solid #c9953a;border-top-width:8px;box-shadow:inset 0 0 0 2px #4a2e0b,0 14px 30px #000b;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 26px),0 100%)}
+.lbanner.right{background:linear-gradient(180deg,#1f2f5a,#122040 60%,#0c1630)}
+.medal{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:#f3e9ff}
+.mdl{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff0b8,#d9a441 45%,#8a5612 80%);border:3px solid #4a2e0b;box-shadow:inset 0 2px 0 #fff9,0 6px 12px #000a;transition:transform .15s,box-shadow .15s}
+.mdi{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2a60,#140d24);color:#f2c14e;border:2px solid #4a2e0b;padding:10px;box-sizing:border-box}
+.mdi svg{width:100%;height:100%;display:block}
+.mdt{font:800 13px Oxanium,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 2px 0 #000}
+.medal:hover .mdl,.medal:focus-visible .mdl{transform:translateY(-3px) scale(1.05);box-shadow:inset 0 2px 0 #fff9,0 0 24px #f2c14e88}
+.lfoot{text-align:center;font-size:11px;color:#a79bd0;margin:0;padding:6px 0 10px;opacity:.7}
+@media(max-width:900px){
+ body.onhome{overflow:auto}
+ body.onhome .launch{height:auto;min-height:100vh}
+ .lstage{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l r";padding:0 12px 20px;gap:14px}
+ .lcenter{grid-area:c}.lbanner.left{grid-area:l}.lbanner.right{grid-area:r}
+ .lbanner{flex-direction:row;width:auto;margin-top:0;padding:14px 12px 30px;gap:14px;justify-content:center}
+ .mdl{width:62px;height:62px}.mdi{width:44px;height:44px;padding:8px}.mdt{font-size:11px}
+ .dial{--d:min(88vw,420px)}
+}
+html.noanim *,html.noanim *::before,html.noanim *::after{animation:none!important;transition:none!important}
+html.noanim .lbolt{opacity:0}
+@media(prefers-reduced-motion:reduce){.dgear,.dhand{animation:none!important}}
+
 </style>
 <link rel="stylesheet" href="cartes.css">
 <div class="wrap" id="app"></div>
@@ -1152,32 +1208,43 @@ function universHTML(){const a=ARTICLES[0];
   <section class="hsec hend"><h2>Choisissez votre camp</h2><p>Primus pour le Continuum, Kaël pour la Néogenèse : les deux decks sont prêts à jouer.</p><div class="hcta"><a class="btn main" href="#/jouer" data-a="tab" data-v="play">Jouer</a><a class="btn" href="#/decks" data-a="tab" data-v="decks">Voir les decks</a></div></section>`}
 function gearSVG(n,R,r,h){let d='';const st=Math.PI*2/n;for(let k=0;k<n;k++){const a=k*st;const p=(ang,rad)=>`${(Math.cos(ang)*rad).toFixed(1)},${(Math.sin(ang)*rad).toFixed(1)}`;d+=(k?'L':'M')+p(a-st*.28,R-h)+'L'+p(a-st*.18,R)+'L'+p(a+st*.18,R)+'L'+p(a+st*.28,R-h)}return `<svg viewBox="${-R} ${-R} ${2*R} ${2*R}" aria-hidden="true"><path d="${d}Z" fill="currentColor"/><circle r="${r}" fill="#0b0816"/><circle r="${r*.45}" fill="currentColor"/></svg>`}
 function homeHTML(){
-  const fan=['Soldat du Futur','Primus',"Le Trône de l'Architecte",'Régression'].map((n,k)=>`<div class="lf lf${k}">${SC(n)?cardHTML(SC(n)):''}</div>`).join('');
-  const btn=(v,l,s,cls='')=>`<a class="lbtn ${cls}" href="#/${(PAGES.find(p=>p[0]===v)||PAGES[0])[2]}" data-a="tab" data-v="${v}"><b>${l}</b>${s?`<small>${s}</small>`:''}</a>`;
+  const W=window.ACCT&&ACCT.who?ACCT.who():null;
+  const go=(v,inner,cls)=>`<a class="${cls}" href="#/${(PAGES.find(p=>p[0]===v)||PAGES[0])[2]}" data-a="tab" data-v="${v}">${inner}</a>`;
+  const med=(v,ic,l)=>go(v,`<span class="mdl"><span class="mdi">${ic}</span></span><span class="mdt">${l}</span>`,'medal');
+  const ticks=Array.from({length:60},(_,k)=>`<i style="transform:rotate(${k*6}deg)" class="${k%5?'':'big'}"></i>`).join('');
+  const SAB='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 2h12v2h-1v3.2a5 5 0 0 1-2.4 4.3L13.5 12l1.1.5A5 5 0 0 1 17 16.8V20h1v2H6v-2h1v-3.2a5 5 0 0 1 2.4-4.3l1.1-.5-1.1-.5A5 5 0 0 1 7 7.2V4H6V2zm3 2v3.2c0 1.1.6 2.1 1.6 2.6L12 10.5l1.4-.7c1-.5 1.6-1.5 1.6-2.6V4H9zm3 9.5-1.4.7c-1 .5-1.6 1.5-1.6 2.6V20h6v-3.2c0-1.1-.6-2.1-1.6-2.6L12 13.5z"/></svg>';
+  const HOR='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm1 3v4.6l3.2 3.2-1.4 1.4L11 12.4V7h2z"/></svg>';
+  const ENG=gearSVG(10,100,40,22);
+  const LIV='<svg viewBox="0 0 24 24"><path d="M2.5 5.5c3.3-1.2 6.5-1 9.5 1 3-2 6.2-2.2 9.5-1v13.5c-3.3-1.2-6.5-1-9.5 1-3-2-6.2-2.2-9.5-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 6.5V20" stroke="currentColor" stroke-width="2"/></svg>';
   return `<section class="launch">
    <div class="lbg" aria-hidden="true"><div class="lvortex"></div><div class="lg g1">${gearSVG(18,100,52,14)}</div><div class="lg g2">${gearSVG(12,100,46,18)}</div><div class="lg g3">${gearSVG(24,100,60,10)}</div><div class="lg g4">${gearSVG(10,100,40,20)}</div><div class="lbolt b1"></div><div class="lbolt b2"></div><div class="lsparks"></div></div>
-   <div class="lin">
-    <div class="ltitle"><div class="lt1">FRACTURE</div><div class="lt2"><span>L'Appel du Conseil</span></div><p class="lq">« Le premier scientifique capable de stabiliser la Fracture sera récompensé.&nbsp;»</p></div>
-    <div class="lfan" aria-hidden="true">${fan}</div>
-    <nav class="lmenu" aria-label="Menu du jeu">
-     ${btn('play',S&&S.phase!=='over'?'Reprendre la partie':'Jouer','Contre l\'IA, à deux ou en ligne','main')}
-     <div class="lrow">${btn('tuto','Tutoriel','')}${btn('decks','Decks','')}${btn('glo','Cartes','')}</div>
-     <div class="lrow">${btn('univers','Univers','')}${btn('articles','Articles','')}${window.ACCT?btn('acct','Compte',''):''}</div>
-    </nav>
+   <header class="ltop">
+    ${go('acct',`<span class="lav">${W?esc(W.n[0].toUpperCase()):'?'}</span><span class="lwho"><b>${W?esc(W.n):'Invité'}</b><small>${W?esc(W.r):'Se connecter'}</small></span>`,'lplayer')}
+    <span class="lsp"></span>
+    <button class="lset" data-a="hset" aria-label="Réglages" title="Réglages">${gearSVG(8,100,42,24)}</button>
+   </header>
+   <div class="lstage">
+    <aside class="lbanner left">${med('univers',SAB,'Univers')}${med('articles',LIV,'Articles')}</aside>
+    <div class="lcenter">
+     <div class="ltitle"><div class="lt1">FRACTURE</div><div class="lt2"><span>L'Appel du Conseil</span></div></div>
+     <div class="dial">
+      <div class="dgear">${gearSVG(48,100,92,6)}</div>
+      <div class="dface"><div class="dticks">${ticks}</div><div class="dhand h1"></div><div class="dhand h2"></div>
+       <nav class="dmenu" aria-label="Menu principal">
+        ${go('play',`<b>${S&&S.phase!=='over'?'Reprendre':'Jouer'}</b>`,'lbtn main')}
+        ${go('tuto','<b>Tutoriel</b>','lbtn')}${go('decks','<b>Decks</b>','lbtn')}${go('glo','<b>Cartes</b>','lbtn')}
+       </nav></div>
+     </div>
+    </div>
+    <aside class="lbanner right">${med('acct',ENG,W?'Mon compte':'Compte')}${med('tuto',HOR,'Apprendre')}</aside>
    </div>
-   <a class="lscroll" href="#hsuite" onclick="event.preventDefault();document.getElementById('hsuite').scrollIntoView({behavior:'smooth'})">Découvrir le jeu ▾</a>
-  </section><div id="hsuite"></div>
-  <section class="hsec"><h2>Le jeu en trois idées</h2><div class="hthree">
-   <div class="tk"><b>La Ligne Temporelle</b><span>Vos Alliés entrent sur leur case d'Ancrage, dans le Passé ou le Futur, puis avancent d'une case par tour vers le Vortex. Tout est question de timing.</span></div>
-   <div class="tk"><b>Le Chronographe</b><span>Chaque tour, choisissez en secret Passé, Futur ou Stabilisation. Vous gagnez des ressources, mais l'adversaire lit vos intentions.</span></div>
-   <div class="tk"><b>Deux façons de gagner</b><span>Réduire l'Architecte adverse de 15 à 0 PS au Vortex, ou réaliser la Grande Stabilisation en amenant vos curseurs à −4 et +4.</span></div></div></section>
-  <section class="hsec"><div class="hhead"><h2>Derniers articles</h2><a href="#/articles" data-a="tab" data-v="articles">Tous les articles →</a></div><div class="harts">${ARTICLES.slice(0,3).map(artCard).join('')}</div></section>
-  <section class="hsec"><div class="hhead"><h2>Les factions</h2><a href="#/univers" data-a="tab" data-v="univers">Découvrir l'univers →</a></div><div class="hfac">${CLANS.map(c=>`<a class="hfaci" href="#/univers" data-a="tab" data-v="univers" style="--cc:${c.c}"><b>${c.n}</b><span>${c.devise}</span></a>`).join('')}</div></section>
-  <section class="hsec hend"><h2>Prêt à stabiliser la Fracture ?</h2><p>Jouez contre l'IA en Facile, Normal ou Difficile, à deux sur le même écran, ou en ligne avec un ami grâce à un code.${window.ACCT?' Créez un compte pour garder la trace de vos parties.':''}</p><div class="hcta"><a class="btn main" href="#/jouer" data-a="tab" data-v="play">Lancer une partie</a>${window.ACCT?`<a class="btn" href="#/compte" data-a="tab" data-v="acct">Créer un compte</a>`:''}<a class="btn" href="#/cartes" data-a="tab" data-v="glo">Parcourir les 125 cartes</a></div></section>`;
+   <p class="lfoot">Jeu de cartes original de Doc · version de test</p>
+  </section>`;
 }
 function render(){
   const pg={glo:glossaryHTML,decks:decksHTML,tuto:tutoHTML,home:homeHTML,univers:universHTML,articles:articlesHTML,acct:window.ACCT?ACCT.html:null}[UI.tab];
   document.body.classList.toggle('ingame',UI.tab==='play'&&!!S);document.body.classList.toggle('onhome',UI.tab==='home');
+  if(UI.tab==='home'){$.innerHTML=homeHTML()+modalHTML();return}
   if(pg){$.innerHTML=navHTML()+`<main class="page page-${UI.tab}">${pg()}</main>`+footHTML()+modalHTML();return}
   if(!S){$.innerHTML=navHTML()+setupHTML()+modalHTML();if(NET.role==='host')netSync();return}
   $.innerHTML=navHTML()+`<div class="game"><div class="top"><span class="ph">Tour ${S.turn} · ${phn()}</span><span class="sp"></span>
@@ -1201,6 +1268,7 @@ $.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=+b.dataset.i,k=+b.dataset.k;
   if(a==='tab'){e.preventDefault();go(b.dataset.v);return}
   if(a==='menu'){UI.menu=!UI.menu;render();return}
+  if(a==='hset'){const anim=!document.documentElement.classList.contains('noanim');UI.modal={title:'Réglages',sub:'Ces réglages sont gardés sur cet appareil.',options:[{label:(anim?'Couper':'Activer')+' les animations',value:'anim'},{label:document.fullscreenElement?'Quitter le plein écran':'Plein écran',value:'fs'},{label:'Fermer',value:'close'}],resolve:v=>{UI.modal=null;if(v==='anim'){document.documentElement.classList.toggle('noanim');lsSet('fracture-noanim',document.documentElement.classList.contains('noanim')?'1':null)}if(v==='fs'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}render()}};render();return}
   if(a==='hart'){e.preventDefault();go(b.dataset.v?'articles':'home',b.dataset.v||null);return}
   if(a.startsWith('acct')&&window.ACCT){ACCT.click(a,b);return}
   if(a==='gf'){UI.gf=UI.gf||{};UI.gf[b.dataset.k]=b.dataset.v||undefined;const g=document.getElementById('ggrid');render();return}
@@ -1362,6 +1430,7 @@ function netLobbyHTML(){
 
 window.__F={get S(){return S},act,UI,CARDS,NET,render:()=>render(),card:n=>cardHTML(SC(n)),toast:m=>toast(m),start:cfg=>act(()=>startGame(cfg),false)};
 try{window.claude?.hot?.snapshot?.(()=>S&&!UI.busy&&S.phase==='deploy'&&!isAI(S.active)?{g:JSON.stringify({S,uidc})}:{})}catch(e){}
+try{if(lsGet('fracture-noanim'))document.documentElement.classList.add('noanim')}catch(e){}
 const boot=d=>{try{if(d&&d.g){restore(d.g)}}catch(e){S=null}if(!S)setV(UI.cfg.v);routeFromHash();render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
@@ -1567,7 +1636,8 @@ async function savePseudo(){
   render();
 }
 document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target)return;if(ev.target.id==='acmail'){ev.preventDefault();sendLink()}if(ev.target.id==='acpseudo'){ev.preventDefault();savePseudo()}});
-window.ACCT={html,click,over,label:()=>'Compte',_A:A};
+function who(){if(!A.user)return null;const st=A.games?stats(A.games):null;return {n:pseudo(),r:rank(st?st.v:0).r[1],v:st?st.v:0}}
+window.ACCT={html,click,over,who,label:()=>'Compte',_A:A};
 setInterval(()=>{if(A.user&&A.pending)savePending()},1500);
 init();
 })();
