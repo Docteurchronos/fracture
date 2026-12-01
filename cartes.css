@@ -1,0 +1,118 @@
+/* =====================================================================
+   FRACTURE : design des cartes
+   ---------------------------------------------------------------------
+   Ce fichier décide de l'apparence de TOUTES les cartes du site
+   (partie, decks, glossaire, accueil). Modifiez-le, rechargez la page :
+   le changement se voit partout.
+
+   1. Les RÉGLAGES ci-dessous suffisent pour la plupart des changements
+      (couleurs, tailles, polices).
+   2. Plus bas, chaque morceau de la carte a sa section, avec un titre.
+   Les couleurs s'écrivent en hexadécimal (#rrggbb).
+   ===================================================================== */
+
+.card{
+  /* --- Taille de la carte --- */
+  --carte-largeur: 150px;
+  --carte-hauteur-min: 212px;
+  --cadre: #ffffff;            /* bordure blanche autour de la carte */
+  --cadre-epaisseur: 4px;
+  --arrondi: 10px;
+
+  /* --- Couleur de chronologie (bandeau sous le nom, ruban, bas de carte) --- */
+  --coul-passe: #7a4a1c;       /* brun */
+  --coul-futur: #2c3f8c;       /* bleu */
+  --coul-paradoxe: #6a37b8;    /* violet */
+  --coul-sans: #1c1a24;        /* Architectes et cartes sans chronologie */
+
+  /* --- Pastilles de coût (colonne à gauche) : Passé, Générique, Futur --- */
+  --cout-passe: #c8352b;
+  --cout-generique: #6a37b8;
+  --cout-futur: #2c5fd0;
+
+  /* --- Badges --- */
+  --pouvoir-allie: #b3181d;        /* hexagone rouge des Alliés */
+  --pouvoir-architecte: #3f8f2a;   /* étoile verte des Architectes */
+  --ancrage-fond: #2a3450;         /* bulle d'Ancrage en haut à gauche */
+
+  /* --- Textes --- */
+  --police: Inter, Arial, sans-serif;
+  --taille-nom: 12.5px;
+  --taille-type: 8px;
+  --taille-texte: 10.5px;
+  --taille-pouvoir: 20px;
+  --hauteur-illustration: 88px;    /* espace minimum laissé à l'image */
+}
+
+/* Couleur selon la chronologie de la carte (ne pas toucher : changez les réglages au-dessus) */
+.card{--cc:var(--coul-sans)}
+.card.PASSE{--cc:var(--coul-passe)}
+.card.FUTUR{--cc:var(--coul-futur)}
+.card.PARADOXE{--cc:var(--coul-paradoxe)}
+
+/* ---------- La carte ---------- */
+.card{width:var(--carte-largeur);min-height:var(--carte-hauteur-min);border-radius:var(--arrondi);border:var(--cadre-epaisseur) solid var(--cadre);background:var(--cadre);color:#111;display:flex;flex-direction:column;position:relative;overflow:hidden;padding:0;box-shadow:0 0 0 1px #0004,0 3px 0 #0006;text-align:left;font-family:var(--police)}
+.card.PASSE,.card.FUTUR,.card.PARADOXE,.card.archc{border-color:var(--cadre)}
+.card>*:not(.im){position:relative;z-index:1}
+.card.no{opacity:.55}
+
+/* ---------- Illustration (pleine carte, derrière tout le reste) ---------- */
+.card .im{position:absolute;inset:0;height:auto;border:0;background:#1b1830;z-index:0;border-radius:calc(var(--arrondi) - 4px) calc(var(--arrondi) - 4px) 0 0}
+.card .im img,.card .im svg{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+
+/* ---------- En-tête : bulle d'Ancrage, nom, emblème du clan ---------- */
+.card .hd{display:flex;align-items:center;gap:0;margin:5px 4px 0;padding:0;background:none!important;color:#111}
+.card .anc{flex:0 0 auto;width:28px;height:28px;margin-right:-6px;z-index:2;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8fa0c8,var(--ancrage-fond) 60%,#141a2c);border:1.5px solid #fff;color:#fff;font:900 12px/1 var(--police);text-shadow:0 1px 0 #000}
+.card .cn{flex:1;min-width:0;background:#fff;color:#111;border:1.5px solid #111;border-radius:7px;padding:3px 8px;font:800 var(--taille-nom)/1.1 var(--police);text-align:center;overflow-wrap:break-word}
+.card .cn.l1{font-size:calc(var(--taille-nom) - 2px)}   /* noms longs */
+.card .cn.l2{font-size:calc(var(--taille-nom) - 3px)}   /* noms très longs */
+.card .emb{flex:0 0 auto;width:26px;height:26px;margin-left:-6px;border-radius:50%;display:grid;place-items:center;font-size:13px;position:relative;
+  background:radial-gradient(#fff 55%,#d8c27a 56%);border:1.5px solid #8a6a22;color:#5a4410}
+/* Emblème : une couleur par clan */
+.card.k-neo .emb{background:radial-gradient(#fff 55%,#9be7c2 56%);border-color:#1f7a4f;color:#1f6a44}
+.card.k-ecl .emb{background:radial-gradient(#fff 55%,#cdb2ff 56%);border-color:#5a33a8;color:#4a2a90}
+.card.k-neu .emb{background:radial-gradient(#fff 55%,#cfd6e6 56%);border-color:#666;color:#444}
+/* Petit losange de rareté sur l'emblème */
+.card .emb .rar{position:absolute;top:auto;bottom:-2px;right:-2px;width:7px;height:7px;border:1px solid #0006;border-radius:2px;transform:rotate(45deg);background:#fff}
+.card .emb .rar.RARE{background:#9ad0ff}.card .emb .rar.LEGENDAIRE{background:#f2c14e}
+
+/* ---------- Sous-titre : « Allié Futur », « Artefact Paradoxe »… ---------- */
+.card .ty{display:flex;justify-content:flex-end;margin:-1px 26px 0 22px;opacity:1;font-size:inherit}
+.card .ty span{flex:1;background:var(--cc);color:#fff;font:700 var(--taille-type)/1 var(--police);padding:3px 7px 3px 6px;border-radius:0 0 6px 6px;text-align:right}
+.card.archc .ty{justify-content:center;margin:-1px 30px 0}
+.card.archc .ty span{flex:0 0 auto;text-transform:uppercase;letter-spacing:.06em;text-align:center}
+
+/* ---------- Colonne de coûts (Passé, Générique, Futur) ---------- */
+.card .cc{position:absolute;left:4px;top:42px;display:flex;flex-direction:column;gap:3px;z-index:2}
+.card .cp{display:flex;align-items:center;gap:3px;background:#fff;border-radius:9px;padding:1px 7px 1px 1px;font:800 10px/1 var(--police);color:#111;box-shadow:0 1px 2px #0006}
+.card .cp i{width:13px;height:13px;border-radius:50%;display:block;border:1px solid #fff}
+.card .cp.P i{background:radial-gradient(circle at 35% 30%,#ffffff99,var(--cout-passe) 60%)}
+.card .cp.G i{background:radial-gradient(circle at 35% 30%,#ffffff99,var(--cout-generique) 60%)}
+.card .cp.F i{background:radial-gradient(circle at 35% 30%,#ffffff99,var(--cout-futur) 60%)}
+.card .rib{width:12px;height:14px;margin-left:1px;background:var(--cc);clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+
+/* Espace laissé à l'illustration entre le haut et le cadre de texte */
+.card .sp{flex:1 0 var(--hauteur-illustration)}
+
+/* ---------- Badge de Pouvoir (Allié : hexagone rouge, Architecte : étoile verte) ---------- */
+.card .pwb{align-self:center;width:40px;height:44px;margin:0 0 -14px;display:grid;place-items:center;background:var(--pouvoir-allie);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);z-index:2;border-radius:0;padding:0;min-width:0;box-shadow:none}
+.card .pwb span{font:900 var(--taille-pouvoir)/1 var(--police);color:#fff}
+.card.archc .pwb{width:50px;height:50px;background:var(--pouvoir-architecte);clip-path:polygon(50% 0,61% 12%,77% 7%,79% 23%,95% 27%,88% 42%,100% 55%,86% 64%,90% 80%,73% 81%,65% 97%,50% 88%,35% 97%,27% 81%,10% 80%,14% 64%,0 55%,12% 42%,5% 27%,21% 23%,23% 7%,39% 12%)}
+.card.archc .pwb span{font-size:calc(var(--taille-pouvoir) - 2px)}
+
+/* ---------- Cadre de texte (avec engrenages) ---------- */
+.card .tx{margin:0 -1px;background:#fff;border-top:1.5px solid #fff;border-radius:6px 6px 0 0;padding:7px 8px 14px;font:500 var(--taille-texte)/1.3 var(--police);color:#111;flex:0 0 auto;min-height:62px;box-shadow:0 -1px 0 #0003}
+.card .tx.hasb{padding-top:15px}      /* place pour le badge de Pouvoir */
+.card .tx b{font-weight:800}
+.card .tx .gear{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-style:normal;font-size:8px;letter-spacing:-.5px;color:#666;line-height:1;white-space:nowrap}
+.card .tx::before,.card .tx::after{content:"⚙";position:absolute;top:-6px;font-size:12px;color:#888;line-height:1;background:#fff;border-radius:50%}
+.card .tx::before{left:1px}.card .tx::after{right:1px}
+
+/* ---------- Bas de carte : « 2026 Fracture », clan, « Art : IA » ---------- */
+.card .cr{display:flex;justify-content:space-between;gap:4px;margin:0 -4px -4px;padding:3px 8px 4px;background:var(--cc);font:700 7px var(--police);color:#fff}
+.card .cr span:nth-child(2){opacity:.75;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- Grandes cartes (page Decks) ---------- */
+.decks .darch .card{width:100%;max-width:240px}
+.decks .darch .card .cn{font-size:16px}
+.decks .darch .card .tx{font-size:12px}
